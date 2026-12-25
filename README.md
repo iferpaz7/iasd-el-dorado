@@ -13,7 +13,7 @@ recibir contactos y facilitar las donaciones de forma transparente y segura.
 > Estado: listo para revisar y desplegar. La ubicación, el teléfono, el correo y
 > Facebook ya están cargados a partir del enlace de Google Maps y de la página de
 > Facebook de la iglesia. Lo que falta por confirmar (cuentas bancarias, horarios
-> definitivos, dominio propio, etc.) se documenta en
+> definitivos, etc.) se documenta en
 > [Datos confirmados y por confirmar](#datos-confirmados-y-por-confirmar). La interfaz
 > omite con elegancia lo que aún no existe y nunca muestra datos inventados.
 
@@ -159,6 +159,7 @@ que la iglesia los revise y confirme que siguen vigentes.
 | WhatsApp | +593 98 492 6693 (el mismo móvil publicado en Facebook) | `site.contact.whatsapp` (solo dígitos: `593984926693`) |
 | Correo electrónico | iglesiaeldoradouio@gmail.com | `site.contact.email` |
 | Facebook | `https://www.facebook.com/profile.php?id=100090153173992` | `site.contact.facebook` |
+| Dominio | `iasdeldorado.com` (principal); `iasdeldorado.org` se reserva para redirigir con 301 (pendiente de registrar) | `site.url` en `src/data/site.ts` y `site` en `astro.config.mjs` |
 
 - El **punto de referencia** (`site.location.reference`) sigue vacío porque no se
   inventó ninguno. Si la iglesia quiere añadir una referencia útil (un edificio o
@@ -184,10 +185,9 @@ cuanto antes.
 | 1 | **Cuentas bancarias oficiales** | `site.donations.bankAccounts` (lista de `{ fund, bank, accountType, accountNumber, holder }`) | No se publican cuentas. `/donar` explica que el equipo de tesorería coordina la entrega al recibir el compromiso. |
 | 2 | **Enlace de donación en línea** (p. ej. Adventist Giving) | `site.donations.onlineUrl` | No se muestra botón externo; se usa el formulario de compromiso. |
 | 3 | **Horarios definitivos** | `site.services` y `site.weeklyRhythm` en `site.ts`; `schedule` de cada programa en `programs.ts`; `site.announcement` | Se muestran los horarios base acordados para la propuesta (ver abajo). Están marcados en la interfaz como sujetos a confirmación. |
-| 4 | **Dominio definitivo** | `site.url` en `src/data/site.ts` y `site` en `astro.config.mjs` | Se usa `https://iasdeldorado.netlify.app`. Actualiza ambos y vuelve a compilar. |
-| 5 | **Fecha de la política de privacidad** | `updatedAt` en `src/pages/privacidad.astro` | Dice «diciembre de 2026». |
-| 6 | **Nombre de la iglesia / razón legal** | `site.legalName`, `site.name` | «Iglesia Adventista del Séptimo Día El Dorado» / «IASD El Dorado». |
-| 7 | **Otras redes sociales** (opcional) | `site.contact.instagram` y `site.contact.youtube` | No se muestran enlaces a redes que no existan. Facebook ya está activo. |
+| 4 | **Fecha de la política de privacidad** | `updatedAt` en `src/pages/privacidad.astro` | Dice «diciembre de 2026». |
+| 5 | **Nombre de la iglesia / razón legal** | `site.legalName`, `site.name` | «Iglesia Adventista del Séptimo Día El Dorado» / «IASD El Dorado». |
+| 6 | **Otras redes sociales** (opcional) | `site.contact.instagram` y `site.contact.youtube` | No se muestran enlaces a redes que no existan. Facebook ya está activo. |
 
 ### Horarios base actuales (a confirmar por la iglesia)
 
@@ -329,10 +329,10 @@ en el panel.
 
 ### Dominio propio
 
-Cuando la iglesia tenga dominio (por ejemplo `iasdeldorado.org`):
+El dominio elegido es `iasdeldorado.com` (con `iasdeldorado.org` redirigiendo):
 
-1. Agrégalo en **Domain management** de Netlify.
-2. Actualiza `site.url` en `src/data/site.ts` **y** `site` en `astro.config.mjs`.
+1. Regístralo y agrégalo en **Domain management** de Netlify (si el sitio sigue en Netlify).
+2. Confirma que `site.url` en `src/data/site.ts` y `site` en `astro.config.mjs` apunten al dominio principal.
 3. Vuelve a desplegar para regenerar canonical, Open Graph, JSON-LD y sitemap.
 
 ### `netlify.toml`

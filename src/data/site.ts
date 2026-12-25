@@ -16,8 +16,11 @@ export const site = {
   province: 'Pichincha',
   country: 'Ecuador',
   locale: 'es_EC',
-  /** Cambia esta URL cuando la iglesia tenga su dominio definitivo. */
-  url: 'https://iasdeldorado.netlify.app',
+  /**
+   * Dominio principal elegido: iasdeldorado.com. Reserva iasdeldorado.org
+   * para redirigir con 301 al dominio principal.
+   */
+  url: 'https://iasdeldorado.com',
   tagline: 'Una familia. Un lugar. Una esperanza.',
   description:
     'Iglesia Adventista del Séptimo Día El Dorado, en Quito. Ven a conocernos: tenemos un lugar para ti y para tu familia. Consulta nuestros programas, planifica tu visita o escríbenos.',

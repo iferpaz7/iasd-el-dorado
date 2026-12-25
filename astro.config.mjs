@@ -3,9 +3,9 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
-// Cambia `site` por el dominio definitivo cuando la iglesia lo tenga.
+// Dominio principal: iasdeldorado.com (.org se reserva para redirigir).
 export default defineConfig({
-  site: 'https://iasdeldorado.netlify.app',
+  site: 'https://iasdeldorado.com',
   integrations: [
     sitemap({
       filter: (page) =>

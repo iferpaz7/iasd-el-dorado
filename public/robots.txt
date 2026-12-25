@@ -3,4 +3,4 @@ Allow: /
 Disallow: /gracias
 Disallow: /og-card
 
-Sitemap: https://iasdeldorado.netlify.app/sitemap-index.xml
+Sitemap: https://iasdeldorado.com/sitemap-index.xml
