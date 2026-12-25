@@ -1,0 +1,30 @@
+---
+interface Props {
+  variant?: 'denim' | 'white';
+  class?: string;
+  alt?: string;
+  loading?: 'eager' | 'lazy';
+}
+
+const {
+  variant = 'denim',
+  class: className = '',
+  alt = 'Iglesia Adventista del Séptimo Día',
+  loading = 'eager'
+} = Astro.props;
+
+const src =
+  variant === 'white'
+    ? '/brand/adventist-es--white.svg'
+    : '/brand/adventist-es--denim.svg';
+---
+
+<img
+  src={src}
+  alt={alt}
+  width="654"
+  height="183"
+  class={className}
+  loading={loading}
+  decoding="async"
+/>

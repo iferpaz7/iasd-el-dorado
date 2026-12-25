@@ -1,0 +1,415 @@
+---
+import BankDetails from '../components/BankDetails.astro';
+import CtaBand from '../components/CtaBand.astro';
+import DonationForm from '../components/DonationForm.astro';
+import FaqList from '../components/FaqList.astro';
+import Icon from '../components/Icon.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../data/site';
+import type { IconName } from '../lib/icons';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const fundStyles = [
+  {
+    iconWrap: 'bg-denim-600 text-cream-50',
+    bar: 'bg-denim-500',
+    step: 'text-denim-700'
+  },
+  {
+    iconWrap: 'bg-gold-400 text-ink-900',
+    bar: 'bg-gold-400',
+    step: 'text-gold-700'
+  },
+  {
+    iconWrap: 'bg-sage-600 text-cream-50',
+    bar: 'bg-sage-500',
+    step: 'text-sage-700'
+  }
+];
+
+const steps: Array<{ icon: IconName; title: string; text: string }> = [
+  {
+    icon: 'compass',
+    title: 'Elige el destino',
+    text: 'Diezmo, ofrenda local o misión y ayuda social. Si no estás seguro, elige «Donde más se necesite» y lo conversamos contigo.'
+  },
+  {
+    icon: 'send',
+    title: 'Registra tu compromiso',
+    text: 'Completa el formulario con tus datos y la frecuencia que prefieras. No se realiza ningún cobro ni se piden datos de tarjeta.'
+  },
+  {
+    icon: 'handshake',
+    title: 'Coordinamos la entrega',
+    text: 'Un miembro del equipo de tesorería te contactará para acordar transferencia, entrega en efectivo durante el culto u otra forma cómoda para ti.'
+  }
+];
+
+const trustItems: Array<{ icon: IconName; title: string; text: string }> = [
+  {
+    icon: 'shield-check',
+    title: 'Sin cobros en línea',
+    text: 'Este sitio no procesa pagos ni solicita datos de tarjeta.'
+  },
+  {
+    icon: 'message-circle',
+    title: 'Trato directo',
+    text: 'Te contacta una persona del equipo de tesorería de la iglesia.'
+  },
+  {
+    icon: 'heart',
+    title: 'Tú decides cuándo',
+    text: 'Acuerdas el medio y el momento de la entrega con tranquilidad.'
+  },
+  {
+    icon: 'circle-check',
+    title: 'Comprobante disponible',
+    text: 'Puedes solicitarlo al equipo de tesorería cuando entregues tu aporte.'
+  }
+];
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: site.donations.faqs.map((faq) => ({
+    '@type': 'Question',
+    name: faq.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: faq.answer
+    }
+  }))
+};
+---
+
+<BaseLayout
+  title="Donar"
+  description="Apoya la misión de la IASD El Dorado en Quito con tu diezmo, ofrenda local o donación a misión y ayuda social. Registra tu compromiso y coordina la entrega con nuestro equipo de tesorería. Sin cobros automáticos."
+  jsonLd={faqJsonLd}
+>
+  <PageHero
+    eyebrow="Generosidad que transforma"
+    title="Tu generosidad hace posible"
+    accent="la misión."
+    description="El diezmo y las ofrendas son una respuesta de gratitud a Dios y una forma concreta de sostener la predicación, acompañar a las familias y servir a nuestra comunidad. Aquí no se realizan cobros automáticos: registramos tu compromiso y coordinamos contigo la entrega."
+    breadcrumb="Donar"
+  >
+    <ul class="mt-6 space-y-2.5 text-sm text-ink-600">
+      <li class="flex items-start gap-2">
+        <Icon name="shield-check" size={16} class="mt-0.5 shrink-0 text-gold-700" />
+        Sin cobros automáticos ni datos de tarjeta
+      </li>
+      <li class="flex items-start gap-2">
+        <Icon name="heart" size={16} class="mt-0.5 shrink-0 text-gold-700" />
+        Totalmente voluntario
+      </li>
+      <li class="flex items-start gap-2">
+        <Icon name="check" size={16} class="mt-0.5 shrink-0 text-gold-700" />
+        Tú eliges el destino de tu aporte
+      </li>
+    </ul>
+  </PageHero>
+
+  <!-- FONDOS -->
+  <section class="section bg-cream-50" id="fondos">
+    <div class="shell">
+      <div class="max-w-2xl">
+        <p class="eyebrow text-gold-700">Fondos y destinos</p>
+        <h2
+          class="display mt-5 text-[clamp(2.3rem,4.6vw,3.9rem)] text-denim-900"
+        >
+          Elige qué quieres <em class="text-denim-600">impulsar</em>.
+        </h2>
+        <p class="mt-5 text-lg leading-relaxed text-ink-600">
+          Cada aporte tiene un propósito. Puedes indicarnos el destino que
+          prefieras y, si tienes una carga específica, cuéntanoslo en el
+          formulario.
+        </p>
+      </div>
+
+      <div class="mt-12 grid gap-5 lg:grid-cols-3">
+        {
+          site.donations.funds.map((fund, index) => {
+            const style = fundStyles[index % fundStyles.length]!;
+            return (
+              <article class="relative flex h-full flex-col overflow-hidden rounded-[1.75rem] border border-ink-900/8 bg-white p-7 shadow-[var(--shadow-card)] transition duration-500 hover:-translate-y-1.5 hover:shadow-[var(--shadow-soft)] sm:p-8">
+                <span
+                  class:list={['absolute inset-x-0 top-0 h-1.5', style.bar]}
+                  aria-hidden="true"
+                />
+                <div class="flex items-center justify-between gap-4">
+                  <span
+                    class:list={[
+                      'flex h-13 w-13 items-center justify-center rounded-2xl',
+                      style.iconWrap
+                    ]}
+                  >
+                    <Icon name={fund.icon} size={24} />
+                  </span>
+                  <span
+                    class="font-display text-[2.4rem] leading-none font-light text-ink-400"
+                    aria-hidden="true"
+                  >
+                    0{index + 1}
+                  </span>
+                </div>
+
+                <h3 class="mt-6 font-display text-[1.9rem] leading-[1.05] font-medium tracking-[-0.025em] text-denim-900">
+                  {fund.name}
+                </h3>
+                <p class="mt-2 font-display text-[1.1rem] leading-snug text-denim-700 italic">
+                  {fund.summary}
+                </p>
+                <p class="mt-3 text-[0.96rem] leading-relaxed text-ink-600">
+                  {fund.detail}
+                </p>
+
+                <div class="mt-auto pt-7">
+                  <a
+                    href={`/donar?tipo=${fund.id}#compromiso`}
+                    class="link-arrow text-sm"
+                  >
+                    Apoyar este fondo<span class="sr-only">: {fund.name}</span>
+                    <Icon name="arrow-up-right" size={15} />
+                  </a>
+                </div>
+              </article>
+            );
+          })
+        }
+      </div>
+
+      <div
+        class="mt-6 flex flex-col gap-4 rounded-[1.75rem] border border-gold-200 bg-gold-100/60 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7"
+      >
+        <div class="flex items-start gap-4">
+          <span
+            class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white text-gold-800 shadow-[var(--shadow-card)]"
+          >
+            <Icon name="gift" size={20} />
+          </span>
+          <div>
+            <p class="font-semibold text-ink-900">
+              ¿Prefieres servir con tu tiempo o donar en especie?
+            </p>
+            <p class="mt-1 max-w-2xl text-sm leading-relaxed text-ink-600">
+              También puedes colaborar como voluntario o con alimentos, ropa o
+              útiles según la necesidad del momento. Escríbenos y te conectamos
+              con el equipo correspondiente.
+            </p>
+          </div>
+        </div>
+        <a
+          href="/contacto?motivo=donar"
+          class="link-arrow shrink-0 text-sm"
+        >
+          Cuéntanos qué te gustaría aportar
+          <Icon name="arrow-up-right" size={15} />
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CÓMO FUNCIONA -->
+  <section class="section bg-cream-100" id="como-funciona">
+    <div class="shell">
+      <div class="grid gap-12 lg:grid-cols-12 lg:gap-14">
+        <div class="lg:col-span-5">
+          <p class="eyebrow text-gold-700">Cómo funciona</p>
+          <h2
+            class="display mt-5 text-[clamp(2.3rem,4.4vw,3.7rem)] text-denim-900"
+          >
+            Dar es sencillo, <em class="text-denim-600">sin complicaciones</em>.
+          </h2>
+          <p class="mt-5 text-lg leading-relaxed text-ink-600">
+            No tienes que crear una cuenta ni ingresar datos de pago. Solo
+            cuéntanos cómo te gustaría colaborar y una persona de nuestro
+            equipo se pondrá en contacto contigo.
+          </p>
+          <p class="mt-4 text-[1.02rem] leading-relaxed text-ink-600">
+            {site.donations.treasurerNote}
+          </p>
+
+          <div class="mt-8">
+            <BankDetails />
+          </div>
+
+          <a
+            href="/contacto?motivo=donar"
+            class="link-arrow mt-7 text-sm"
+          >
+            Tengo una pregunta antes de donar
+            <Icon name="arrow-up-right" size={15} />
+          </a>
+        </div>
+
+        <div class="space-y-4 lg:col-span-7">
+          {
+            steps.map((step, index) => (
+              <div class="group flex gap-5 rounded-[1.75rem] border border-ink-900/8 bg-white p-6 shadow-[var(--shadow-card)] transition duration-500 hover:border-gold-300 sm:gap-7 sm:p-8">
+                <div class="flex flex-col items-center gap-3">
+                  <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-cream-100 text-denim-700 transition duration-300 group-hover:bg-denim-600 group-hover:text-cream-50">
+                    <Icon name={step.icon} size={22} />
+                  </span>
+                  <span
+                    class="font-display text-sm font-semibold text-ink-500"
+                    aria-hidden="true"
+                  >
+                    0{index + 1}
+                  </span>
+                </div>
+                <div>
+                  <h3 class="font-display text-[1.6rem] leading-tight font-medium tracking-[-0.02em] text-denim-900">
+                    {step.title}
+                  </h3>
+                  <p class="mt-2 text-[0.98rem] leading-relaxed text-ink-600">
+                    {step.text}
+                  </p>
+                </div>
+              </div>
+            ))
+          }
+
+          <div
+            class="flex items-start gap-4 rounded-[1.75rem] bg-denim-900 p-6 text-cream-50 shadow-[var(--shadow-soft)] sm:p-7"
+          >
+            <span
+              class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gold-400 text-ink-900"
+            >
+              <Icon name="shield-check" size={21} />
+            </span>
+            <div>
+              <p class="font-display text-[1.35rem] leading-snug font-medium text-cream-50">
+                Tu aporte llega a la misión de la iglesia.
+              </p>
+              <p class="mt-2 text-sm leading-relaxed text-cream-100/80">
+                El equipo de tesorería de la iglesia local recibe y administra
+                los fondos conforme a los lineamientos de la Iglesia Adventista
+                del Séptimo Día. Si tienes preguntas sobre el destino de tu
+                aporte, puedes conversarlo directamente con ellos.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          trustItems.map((item) => (
+            <div class="rounded-2xl border border-ink-900/8 bg-white p-5 shadow-[var(--shadow-card)]">
+              <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-gold-100 text-gold-800">
+                <Icon name={item.icon} size={19} />
+              </span>
+              <h3 class="mt-4 font-display text-[1.25rem] leading-tight font-medium tracking-[-0.015em] text-denim-900">
+                {item.title}
+              </h3>
+              <p class="mt-1.5 text-sm leading-relaxed text-ink-600">
+                {item.text}
+              </p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- FORMULARIO DE COMPROMISO -->
+  <section class="section bg-cream-50" id="compromiso">
+    <div class="shell grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-14">
+      <div class="lg:col-span-5 lg:sticky lg:top-28">
+        <p class="eyebrow text-gold-700">Compromiso de donación</p>
+        <h2
+          class="display mt-5 text-[clamp(2.3rem,4.4vw,3.7rem)] text-denim-900"
+        >
+          Tu compromiso, <em class="text-denim-600">a tu ritmo</em>.
+        </h2>
+        <p class="mt-5 text-lg leading-relaxed text-ink-600">
+          Completa el formulario y el equipo de tesorería te contactará para
+          coordinar la entrega. No estás haciendo un pago ahora: solo nos
+          compartes tu intención para acompañarte.
+        </p>
+
+        <ul class="mt-7 space-y-3.5">
+          {
+            [
+              'No se te cobrará nada en este sitio.',
+              'No necesitas tarjeta de crédito ni débito.',
+              'Te contactamos por el correo o WhatsApp que indiques.',
+              'Puedes cambiar o cancelar tu compromiso al conversar con nosotros.'
+            ].map((item) => (
+              <li class="flex items-start gap-3 text-[0.98rem] text-ink-700">
+                <Icon name="check" size={18} class="mt-0.5 shrink-0 text-gold-700" />
+                {item}
+              </li>
+            ))
+          }
+        </ul>
+
+        <blockquote
+          class="mt-8 border-l-2 border-gold-400 pl-5 font-display text-[1.3rem] leading-snug text-denim-800 italic"
+        >
+          «Cada uno dé como propuso en su corazón: no con tristeza, ni por
+          necesidad, porque Dios ama al dador alegre.»
+          <footer
+            class="mt-2 font-sans text-xs font-semibold tracking-[0.14em] text-gold-700 uppercase not-italic"
+          >
+            2 Corintios 9:7
+          </footer>
+        </blockquote>
+      </div>
+
+      <div class="lg:col-span-7">
+        <DonationForm />
+      </div>
+    </div>
+  </section>
+
+  <!-- PREGUNTAS FRECUENTES -->
+  <section class="section bg-cream-100" id="preguntas">
+    <div class="shell grid gap-10 lg:grid-cols-12 lg:gap-14">
+      <div class="lg:col-span-4">
+        <div class="lg:sticky lg:top-28">
+          <p class="eyebrow text-gold-700">Preguntas frecuentes</p>
+          <h2
+            class="display mt-5 text-[clamp(2.2rem,4.2vw,3.5rem)] text-denim-900"
+          >
+            Lo que quizá quieres saber <em class="text-denim-600">antes de dar</em
+            >.
+          </h2>
+          <p class="mt-5 text-[1.02rem] leading-relaxed text-ink-600">
+            La transparencia también es parte de la generosidad. Si tienes otra
+            duda, escríbenos y la resolvemos contigo.
+          </p>
+          <a href="/contacto?motivo=donar" class="link-arrow mt-6 text-sm">
+            Hablar con el equipo
+            <Icon name="arrow-up-right" size={15} />
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-8">
+        <FaqList
+          items={site.donations.faqs}
+          class="rounded-[1.75rem] border border-ink-900/8 bg-white px-6 shadow-[var(--shadow-card)] sm:px-8"
+        />
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    eyebrow="Gracias por tu generosidad"
+    title="Cada aporte, grande o pequeño,"
+    accent="cuenta."
+    text="Si ya sabes cómo quieres colaborar, registra tu compromiso y te acompañamos en el proceso. Si prefieres conversarlo primero, estamos a un mensaje de distancia."
+    primaryLabel="Registrar mi compromiso"
+    primaryHref="#compromiso"
+    secondaryLabel="Hablar con nosotros"
+    secondaryHref="/contacto?motivo=donar"
+  />
+</BaseLayout>
+
+<script>
+  import { initForms } from '../scripts/forms';
+
+  initForms();
+</script>

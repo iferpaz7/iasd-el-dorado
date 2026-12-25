@@ -1,0 +1,114 @@
+---
+import AndeanBand from '../components/AndeanBand.astro';
+import Icon from '../components/Icon.astro';
+import Logo from '../components/Logo.astro';
+import MountainLines from '../components/MountainLines.astro';
+import SunMark from '../components/SunMark.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const links = [
+  {
+    icon: 'home' as const,
+    title: 'Inicio',
+    text: 'Vuelve al comienzo y descubre la iglesia.',
+    href: '/'
+  },
+  {
+    icon: 'sparkles' as const,
+    title: 'Programas',
+    text: 'Conoce los 10 programas y ministerios.',
+    href: '/programas'
+  },
+  {
+    icon: 'calendar-days' as const,
+    title: 'Visítanos',
+    text: 'Horarios, cómo llegar y plan de visita.',
+    href: '/visitanos'
+  },
+  {
+    icon: 'message-circle' as const,
+    title: 'Contacto',
+    text: 'Escríbenos y te ayudamos a encontrar lo que buscas.',
+    href: '/contacto'
+  }
+];
+---
+
+<BaseLayout
+  title="Página no encontrada"
+  description="No encontramos la página que buscabas. Vuelve al inicio de la IASD El Dorado o explora nuestros programas, horarios y contacto."
+  noindex
+>
+  <section class="relative overflow-hidden bg-cream-50 pt-10 pb-20 md:pt-14 md:pb-28">
+    <MountainLines
+      class="pointer-events-none absolute -right-40 -bottom-16 w-[85rem] max-w-none text-denim-700/[0.08]"
+    />
+    <SunMark
+      class="animate-sun pointer-events-none absolute -top-10 -right-14 h-64 w-64 text-gold-500/30 sm:h-80 sm:w-80"
+    />
+    <div
+      class="hero-lines pointer-events-none absolute top-0 left-0 h-96 w-96 opacity-50 [mask-image:radial-gradient(circle_at_top_left,black,transparent_70%)]"
+      aria-hidden="true"
+    >
+    </div>
+
+    <div class="shell relative">
+      <div class="mx-auto max-w-3xl text-center">
+        <Logo class="mx-auto h-11 w-auto sm:h-12" />
+        <p class="eyebrow mt-10 justify-center text-gold-700">
+          Error 404 · Página no encontrada
+        </p>
+        <p
+          class="mt-4 font-display text-[clamp(6rem,22vw,11rem)] leading-[0.8] font-light tracking-[-0.06em] text-denim-900/10 select-none"
+          aria-hidden="true"
+        >
+          404
+        </p>
+        <h1
+          class="display -mt-2 text-[clamp(2.4rem,5.6vw,4.4rem)] text-denim-900 sm:-mt-5"
+        >
+          Esta página se perdió <em class="text-denim-600">entre las montañas</em
+          >.
+        </h1>
+        <p
+          class="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-ink-600"
+        >
+          No encontramos lo que buscabas, pero no te quedes sin rumbo: en El
+          Dorado siempre hay un lugar para ti. Elige por dónde seguir.
+        </p>
+      </div>
+
+      <div class="relative mx-auto mt-12 max-w-4xl">
+        <AndeanBand class="mx-auto mb-8 h-3 w-64 text-gold-500/70" />
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {
+            links.map((link) => (
+              <a
+                href={link.href}
+                class="group flex flex-col rounded-2xl border border-ink-900/8 bg-white p-5 text-left shadow-[var(--shadow-card)] transition duration-500 hover:-translate-y-1 hover:border-gold-300 hover:shadow-[var(--shadow-soft)]"
+              >
+                <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-cream-100 text-denim-700 transition duration-300 group-hover:bg-denim-600 group-hover:text-cream-50">
+                  <Icon name={link.icon} size={21} />
+                </span>
+                <span class="mt-4 font-display text-[1.4rem] leading-tight font-medium tracking-[-0.02em] text-denim-900">
+                  {link.title}
+                </span>
+                <span class="mt-1.5 text-sm leading-relaxed text-ink-600">
+                  {link.text}
+                </span>
+                <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-denim-700">
+                  Ir ahora
+                  <Icon
+                    name="arrow-right"
+                    size={15}
+                    class="transition duration-300 group-hover:translate-x-1"
+                  />
+                </span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

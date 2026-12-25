@@ -1,0 +1,234 @@
+---
+import AndeanBand from './AndeanBand.astro';
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import MountainLines from './MountainLines.astro';
+import { formatWhatsApp, site } from '../data/site';
+
+const year = new Date().getFullYear();
+
+const channels: Array<{ href: string; label: string; value: string }> = [];
+if (site.contact.whatsapp) {
+  channels.push({
+    href: `https://wa.me/${site.contact.whatsapp.replace(/\D/g, '')}`,
+    label: 'WhatsApp',
+    value: formatWhatsApp(site.contact.whatsapp)
+  });
+}
+if (site.contact.email) {
+  channels.push({
+    href: `mailto:${site.contact.email}`,
+    label: 'Correo',
+    value: site.contact.email
+  });
+}
+if (site.contact.phone) {
+  channels.push({
+    href: `tel:${site.contact.phone.replace(/\s/g, '')}`,
+    label: 'Teléfono',
+    value: site.contact.phone
+  });
+}
+
+const socials = [
+  { label: 'Instagram', url: site.contact.instagram },
+  { label: 'Facebook', url: site.contact.facebook },
+  { label: 'YouTube', url: site.contact.youtube }
+].filter((social) => Boolean(social.url));
+
+const schedule = site.services.filter((service) =>
+  ['escuela-sabatica', 'culto-de-adoracion'].includes(service.id)
+);
+---
+
+<footer class="relative overflow-hidden bg-denim-950 text-cream-100">
+  <AndeanBand class="h-4 w-full text-gold-400/70" />
+  <MountainLines
+    class="pointer-events-none absolute -right-48 -bottom-28 w-[85rem] max-w-none text-cream-50/[0.07]"
+  />
+
+  <div class="shell relative grid gap-12 py-16 md:py-20 lg:grid-cols-12 lg:gap-10">
+    <div class="lg:col-span-4">
+      <a href="/" class="inline-block rounded-lg">
+        <Logo variant="white" class="h-12 w-auto" loading="lazy" />
+        <span class="sr-only">Ir al inicio</span>
+      </a>
+      <p
+        class="mt-4 font-display text-2xl leading-none font-medium tracking-[-0.02em] text-cream-50"
+      >
+        El Dorado <span class="text-gold-300">·</span> Quito
+      </p>
+      <p class="mt-5 max-w-sm text-[0.95rem] leading-relaxed text-cream-100/75">
+        Una comunidad que cree en la esperanza, camina con la Biblia y sirve con
+        amor. Si estás buscando un lugar, aquí queremos conocerte.
+      </p>
+      <p
+        class="mt-6 border-l-2 border-gold-400/70 pl-4 font-display text-lg leading-snug text-cream-50 italic"
+      >
+        «Venid a mí todos los que estáis trabajados y cargados, y yo os haré
+        descansar.»
+        <span class="mt-1 block font-sans text-xs font-semibold tracking-[0.14em] text-gold-300 uppercase not-italic"
+          >Mateo 11:28</span
+        >
+      </p>
+    </div>
+
+    <div class="lg:col-span-2">
+      <h2
+        class="text-xs font-semibold tracking-[0.18em] text-gold-300 uppercase"
+      >
+        Explora
+      </h2>
+      <ul class="mt-5 space-y-3 text-[0.95rem]">
+        {
+          site.nav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="text-cream-100/80 transition hover:text-white"
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a
+            href="/privacidad"
+            class="text-cream-100/80 transition hover:text-white"
+            >Privacidad</a
+          >
+        </li>
+      </ul>
+    </div>
+
+    <div class="lg:col-span-3">
+      <h2
+        class="text-xs font-semibold tracking-[0.18em] text-gold-300 uppercase"
+      >
+        Tu sábado con nosotros
+      </h2>
+      <ul class="mt-5 space-y-4">
+        {
+          schedule.map((service) => (
+            <li class="flex items-start gap-3">
+              <span class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-white/8 text-gold-300">
+                <Icon name={service.icon} size={17} />
+              </span>
+              <span>
+                <span class="block text-sm font-semibold text-cream-50">
+                  {service.name}
+                </span>
+                <span class="mt-0.5 block text-sm text-cream-100/70">
+                  {service.day} · {service.time} – {service.end}
+                </span>
+              </span>
+            </li>
+          ))
+        }
+      </ul>
+      <a
+        href="/visitanos"
+        class="link-arrow mt-6 text-sm text-gold-300 decoration-gold-500 hover:text-gold-200 hover:decoration-gold-300"
+      >
+        Cómo llegar y qué esperar
+        <Icon name="arrow-up-right" size={15} />
+      </a>
+    </div>
+
+    <div class="lg:col-span-3">
+      <h2
+        class="text-xs font-semibold tracking-[0.18em] text-gold-300 uppercase"
+      >
+        Hablemos
+      </h2>
+      <p class="mt-5 flex items-start gap-3 text-[0.95rem] leading-relaxed text-cream-100/80">
+        <Icon name="map-pin" size={18} class="mt-0.5 shrink-0 text-gold-300" />
+        <span>
+          {site.location.exactAddress && (
+            <>
+              {site.location.exactAddress}<br />
+            </>
+          )}
+          {site.location.sector}<br />
+          {site.location.city}, {site.location.province}<br />
+          {site.location.country}
+        </span>
+      </p>
+
+      {
+        channels.length > 0 ? (
+          <ul class="mt-5 space-y-2 text-[0.95rem]">
+            {channels.map((channel) => (
+              <li>
+                <a
+                  href={channel.href}
+                  class="text-cream-100/80 underline decoration-gold-400/60 underline-offset-4 transition hover:text-white"
+                >
+                  {channel.label}: {channel.value}
+                </a>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="mt-5 text-sm leading-relaxed text-cream-100/70">
+            Escríbenos desde el formulario de contacto y te responderemos.
+          </p>
+        )
+      }
+
+      {
+        socials.length > 0 && (
+          <ul class="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm">
+            {socials.map((social) => (
+              <li>
+                <a
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 text-cream-100/80 transition hover:text-white"
+                >
+                  {social.label}
+                  <Icon name="arrow-up-right" size={14} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+
+      <a href="/contacto" class="btn btn-ghost-light btn-sm mt-6">
+        Déjanos un mensaje
+        <Icon name="arrow-right" size={16} class="icon-arrow" />
+      </a>
+    </div>
+  </div>
+
+  <div class="relative border-t border-cream-50/10">
+    <div
+      class="shell flex flex-col gap-3 py-6 text-xs leading-relaxed text-cream-100/65 lg:flex-row lg:items-center lg:justify-between"
+    >
+      <p>
+        © {year} {site.name}. Parte de la Iglesia Adventista del Séptimo Día.
+      </p>
+      <p class="max-w-2xl lg:text-right">
+        Fotografía de Quito:
+        <a
+          href={site.photoCredits.sourceUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-cream-100/85 underline decoration-gold-400/60 underline-offset-2 hover:text-white"
+          >{site.photoCredits.author}</a
+        >,
+        <a
+          href={site.photoCredits.licenseUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-cream-100/85 underline decoration-gold-400/60 underline-offset-2 hover:text-white"
+          >{site.photoCredits.license}</a
+        >, vía {site.photoCredits.source} (adaptada). Logotipo y símbolo
+        oficiales de la IASD.
+      </p>
+    </div>
+  </div>
+</footer>

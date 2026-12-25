@@ -1,0 +1,91 @@
+---
+import AndeanBand from '../components/AndeanBand.astro';
+import Icon from '../components/Icon.astro';
+import MountainLines from '../components/MountainLines.astro';
+import SunMark from '../components/SunMark.astro';
+import SymbolMark from '../components/SymbolMark.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="¡Gracias por escribirnos!"
+  description="Recibimos tu mensaje. Gracias por contactar a la IASD El Dorado en Quito."
+  noindex
+>
+  <section class="relative overflow-hidden bg-cream-50 py-16 md:py-24">
+    <MountainLines
+      class="pointer-events-none absolute -right-40 -bottom-24 w-[75rem] max-w-none text-denim-700/[0.08]"
+    />
+    <div
+      class="hero-lines pointer-events-none absolute -top-10 -left-10 h-80 w-80 opacity-50 [mask-image:radial-gradient(circle,black,transparent_70%)]"
+      aria-hidden="true"
+    >
+    </div>
+
+    <div class="shell relative">
+      <div
+        class="relative mx-auto max-w-3xl overflow-hidden rounded-[2.5rem] bg-denim-900 px-6 py-12 text-center text-cream-50 shadow-[var(--shadow-soft)] sm:px-12 sm:py-16"
+      >
+        <AndeanBand
+          class="absolute inset-x-0 top-0 h-4 w-full text-gold-400/80"
+        />
+        <MountainLines
+          class="pointer-events-none absolute -right-32 -bottom-24 w-[52rem] max-w-none text-cream-50/[0.08]"
+        />
+        <SunMark
+          class="animate-sun pointer-events-none absolute -top-16 -left-16 h-56 w-56 text-gold-400/20"
+        />
+
+        <div class="relative">
+          <SymbolMark
+            variant="white"
+            class="mx-auto h-20 w-20"
+            loading="lazy"
+          />
+          <p class="eyebrow mt-7 justify-center text-gold-300">
+            Mensaje recibido
+          </p>
+          <h1
+            class="display mt-5 text-[clamp(2.5rem,6vw,4.2rem)] text-cream-50"
+          >
+            ¡Gracias por <em class="text-gold-300">escribirnos</em>!
+          </h1>
+          <p
+            class="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-cream-100/85"
+          >
+            Recibimos tu mensaje. Alguien de nuestro equipo lo leerá con calma
+            y te responderá al correo o WhatsApp que nos dejaste.
+          </p>
+          <p class="mx-auto mt-3 max-w-xl text-sm text-cream-100/65">
+            Si llegaste a esta página después de enviar un formulario, no
+            necesitas hacer nada más.
+          </p>
+
+          <div
+            class="mt-9 flex flex-col justify-center gap-3 sm:flex-row sm:flex-wrap"
+          >
+            <a href="/" class="btn btn-gold">
+              Volver al inicio
+              <Icon name="arrow-right" size={17} class="icon-arrow" />
+            </a>
+            <a href="/programas" class="btn btn-ghost-light">
+              Explorar programas
+            </a>
+            <a href="/visitanos#planifica" class="btn btn-ghost-light">
+              Planifica tu visita
+            </a>
+          </div>
+
+          <p class="mt-8 text-sm text-cream-100/70">
+            ¿Necesitas enviar otro mensaje?
+            <a
+              href="/contacto"
+              class="font-semibold text-gold-300 underline decoration-gold-500 underline-offset-4 hover:text-gold-200"
+              >Vuelve a contacto</a
+            >.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

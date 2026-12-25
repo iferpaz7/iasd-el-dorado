@@ -1,0 +1,81 @@
+---
+import Icon from './Icon.astro';
+import {
+  accentStyles,
+  categoryLabels,
+  type Program
+} from '../data/programs';
+
+interface Props {
+  program: Program;
+}
+
+const { program } = Astro.props;
+const accent = accentStyles[program.accent];
+const contactHref = `/contacto?motivo=programas&programa=${encodeURIComponent(program.name)}`;
+---
+
+<article
+  id={program.slug}
+  data-program
+  data-categories={program.category}
+  class="group relative flex h-full scroll-mt-28 flex-col overflow-hidden rounded-[1.75rem] border border-ink-900/8 bg-white p-6 shadow-[var(--shadow-card)] transition duration-500 hover:-translate-y-1.5 hover:shadow-[var(--shadow-soft)] sm:p-7"
+>
+  <span
+    class:list={['absolute inset-x-0 top-0 h-1.5', accent.bar]}
+    aria-hidden="true"
+  ></span>
+
+  <div class="flex items-start justify-between gap-4">
+    <span
+      class:list={[
+        'inline-flex h-12 w-12 items-center justify-center rounded-2xl',
+        accent.iconWrap
+      ]}
+    >
+      <Icon name={program.icon} size={24} />
+    </span>
+    <span
+      class:list={[
+        'inline-flex items-center rounded-full px-3 py-1 text-[0.66rem] font-semibold tracking-[0.16em] uppercase ring-1 ring-inset',
+        accent.badge
+      ]}
+    >
+      {categoryLabels[program.category]}
+    </span>
+  </div>
+
+  <h3
+    class="mt-6 font-display text-[1.7rem] leading-[1.08] font-medium tracking-[-0.025em] text-ink-900"
+  >
+    {program.name}
+  </h3>
+  <p
+    class="mt-2 font-display text-lg leading-snug text-denim-700 italic"
+  >
+    {program.tagline}
+  </p>
+  <p class="mt-3 text-[0.95rem] leading-relaxed text-ink-600">
+    {program.description}
+  </p>
+
+  <dl class="mt-6 space-y-2.5 border-t border-ink-900/8 pt-5 text-sm">
+    <div class="flex items-start gap-2.5">
+      <dt class="sr-only">Horario</dt>
+      <Icon name="clock" size={17} class="mt-0.5 shrink-0 text-gold-700" />
+      <dd class="font-medium text-ink-800">{program.schedule}</dd>
+    </div>
+    <div class="flex items-start gap-2.5">
+      <dt class="sr-only">Dirigido a</dt>
+      <Icon name="users" size={17} class="mt-0.5 shrink-0 text-gold-700" />
+      <dd class="text-ink-600">{program.audience}</dd>
+    </div>
+  </dl>
+
+  <div class="mt-auto pt-6">
+    <a href={contactHref} class="link-arrow text-sm">
+      Quiero participar<span class="sr-only"> en {program.name}</span>
+      <Icon name="arrow-up-right" size={15} />
+    </a>
+  </div>
+</article>

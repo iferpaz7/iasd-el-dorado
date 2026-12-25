@@ -1,0 +1,233 @@
+---
+import Icon from '../components/Icon.astro';
+import PageHero from '../components/PageHero.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+
+const summary = [
+  'Solo usamos tus datos para responder, coordinar tu visita o acompañar tu aporte.',
+  'No vendemos ni compartimos tu información con fines publicitarios.',
+  'Este sitio no procesa pagos ni solicita datos de tarjeta.',
+  'Puedes pedirnos acceder, corregir o eliminar tu información.'
+];
+
+const updatedAt = 'diciembre de 2026';
+---
+
+<BaseLayout
+  title="Política de privacidad"
+  description="Política de privacidad de la IASD El Dorado, Quito: qué datos recopilan los formularios, para qué los usamos, cuánto tiempo los conservamos y cómo ejercer tus derechos."
+>
+  <PageHero
+    eyebrow="Información legal"
+    title="Política de"
+    accent="privacidad."
+    description="Queremos que sepas con claridad qué datos nos compartes, para qué los usamos y cómo puedes solicitar cambios o eliminarlos. Aquí no hay letra pequeña."
+    breadcrumb="Privacidad"
+  />
+
+  <section class="section bg-cream-50">
+    <div class="shell grid gap-12 lg:grid-cols-12 lg:gap-14">
+      <article class="prose-legal max-w-3xl lg:col-span-8">
+        <p class="text-sm font-medium text-ink-500">
+          Última actualización: {updatedAt}
+        </p>
+
+        <h2 id="quienes-somos">1. Quiénes somos</h2>
+        <p>
+          Este sitio pertenece a la <strong>{site.legalName}</strong>, una
+          congregación ubicada en {site.location.sector}, {site.location.city},
+          {site.location.province}, {site.location.country}. Para cualquier
+          consulta relacionada con esta política o con tus datos personales,
+          puedes escribirnos a través del
+          <a href="/contacto">formulario de contacto</a>.
+        </p>
+
+        <h2 id="datos">2. Qué datos recopilamos</h2>
+        <p>
+          Solo recopilamos la información que decides escribirnos en nuestros
+          formularios:
+        </p>
+        <ul>
+          <li>
+            <strong>Contacto:</strong> nombre, correo electrónico, teléfono o
+            WhatsApp (opcional), motivo del mensaje, mensaje y, si llegaste
+            desde un programa, el nombre del programa.
+          </li>
+          <li>
+            <strong>Plan de visita:</strong> nombre, correo electrónico,
+            teléfono o WhatsApp (opcional), fecha preferida, con quién vendrás,
+            si es tu primera visita, necesidades que decidas marcar (por
+            ejemplo, que te esperemos en la entrada) y notas opcionales.
+          </li>
+          <li>
+            <strong>Compromiso de donación:</strong> nombre, correo
+            electrónico, teléfono o WhatsApp (opcional), destino del aporte,
+            frecuencia, monto aproximado (opcional), medio preferido de entrega
+            y notas opcionales.
+          </li>
+        </ul>
+        <p>
+          <strong>Nunca solicitamos números de tarjeta, contraseñas ni claves
+          bancarias</strong> a través de estos formularios. Tampoco pedimos
+          datos de tarjeta en ningún otro lugar del sitio.
+        </p>
+        <p>
+          El sitio se aloja en Netlify, que actúa como proveedor de
+          alojamiento y de formularios. Netlify puede registrar datos técnicos
+          —como la dirección IP, el tipo de navegador y la fecha del envío—
+          para operar el servicio y filtrar envíos automatizados.
+        </p>
+
+        <h2 id="finalidad">3. Para qué usamos tus datos</h2>
+        <ul>
+          <li>Responder tu mensaje y acompañarte según el motivo indicado.</li>
+          <li>
+            Coordinar tu visita y ayudarte con las indicaciones para llegar
+            cuando lo solicitas.
+          </li>
+          <li>
+            Coordinar tu compromiso de donación con el equipo de tesorería y
+            responder tus dudas sobre el proceso.
+          </li>
+          <li>
+            Acompañar las peticiones de oración con confidencialidad, cuando
+            nos las compartes.
+          </li>
+          <li>Mantener la seguridad del sitio y prevenir el spam.</li>
+        </ul>
+        <p>
+          No usamos tus datos para enviarte publicidad ni boletines que no
+          hayas solicitado.
+        </p>
+
+        <h2 id="base">4. Consentimiento</h2>
+        <p>
+          Tratamos tus datos sobre la base del consentimiento que otorgas al
+          marcar la casilla de autorización antes de enviar cada formulario.
+          Puedes retirar tu consentimiento en cualquier momento escribiéndonos;
+          en ese caso dejaremos de usar tus datos para esa finalidad, salvo
+          aquellas obligaciones legales que correspondan.
+        </p>
+
+        <h2 id="donaciones">5. Donaciones y pagos</h2>
+        <p>
+          Este sitio no procesa pagos en línea ni almacena información
+          financiera sensible. El formulario de compromiso de donación solo
+          registra tu intención de colaborar para que el equipo de tesorería
+          te contacte. La entrega del aporte se coordina directamente contigo
+          por el medio que acuerden (por ejemplo, transferencia bancaria o
+          entrega en persona durante el culto).
+        </p>
+
+        <h2 id="conservacion">6. Cuánto tiempo conservamos tus datos</h2>
+        <p>
+          Conservamos los mensajes y compromisos solo durante el tiempo
+          necesario para atender tu solicitud y coordinar tu visita o aporte.
+          Después los eliminamos o los mantenemos con acceso restringido
+          únicamente cuando exista una razón legítima o una obligación legal
+          para conservarlos.
+        </p>
+
+        <h2 id="destinatarios">7. Quién puede acceder a tus datos</h2>
+        <p>
+          No vendemos, alquilamos ni cedemos tus datos personales a terceros
+          con fines comerciales. Solo tienen acceso las personas de la iglesia
+          responsables de atender tu solicitud —recepción, líderes de
+          ministerios o tesorería, según corresponda— y Netlify como proveedor
+          técnico del sitio y de los formularios.
+        </p>
+
+        <h2 id="seguridad">8. Seguridad</h2>
+        <p>
+          El sitio se sirve mediante conexión cifrada (HTTPS) y aplicamos
+          medidas razonables para proteger la información que nos compartes.
+          Ningún sistema es absolutamente infalible, pero procuramos limitar el
+          acceso a tus datos solo a quienes lo necesitan para acompañarte.
+        </p>
+
+        <h2 id="derechos">9. Tus derechos</h2>
+        <p>
+          Puedes solicitar en cualquier momento acceder a tus datos, corregirlos
+          o actualizarlos, pedir su eliminación u oponerte a su tratamiento.
+          Para hacerlo, escríbenos mediante el
+          <a href="/contacto">formulario de contacto</a> indicando tu solicitud
+          y el correo con el que nos escribiste. Haremos lo posible por
+          atenderla en un plazo razonable.
+        </p>
+
+        <h2 id="cookies">10. Cookies y seguimiento</h2>
+        <p>
+          Este sitio no utiliza cookies de publicidad ni herramientas de
+          analítica o seguimiento de terceros. Tampoco creamos perfiles sobre
+          ti ni rastreamos tu navegación en otros sitios.
+        </p>
+
+        <h2 id="menores">11. Menores de edad</h2>
+        <p>
+          Si eres menor de edad, te pedimos enviar los formularios con
+          conocimiento de tu madre, padre o tutor. Si un padre, madre o tutor
+          nos solicita revisar o eliminar información enviada por un menor a su
+          cargo, la atenderemos con prioridad.
+        </p>
+
+        <h2 id="cambios">12. Cambios a esta política</h2>
+        <p>
+          Podemos actualizar esta política si cambian nuestros formularios o
+          servicios. Publicaremos siempre la versión vigente en esta página,
+          con su fecha de actualización. Si los cambios fueran significativos,
+          procuraremos comunicarlo de forma clara en el sitio.
+        </p>
+
+        <h2 id="contacto">13. Contacto</h2>
+        <p>
+          Si tienes preguntas sobre esta política o sobre cómo tratamos tus
+          datos, escríbenos desde el
+          <a href="/contacto">formulario de contacto</a>. Nos gustará
+          responderte.
+        </p>
+      </article>
+
+      <aside class="space-y-5 lg:col-span-4">
+        <div class="lg:sticky lg:top-28">
+          <div class="rounded-[1.75rem] border border-ink-900/8 bg-white p-6 shadow-[var(--shadow-card)] sm:p-7">
+            <span class="flex h-12 w-12 items-center justify-center rounded-2xl bg-denim-50 text-denim-700">
+              <Icon name="shield-check" size={23} />
+            </span>
+            <h2 class="mt-5 font-display text-[1.7rem] leading-tight font-medium tracking-[-0.02em] text-denim-900">
+              En resumen
+            </h2>
+            <ul class="mt-4 space-y-3">
+              {
+                summary.map((item) => (
+                  <li class="flex items-start gap-2.5 text-sm leading-relaxed text-ink-600">
+                    <Icon
+                      name="check"
+                      size={16}
+                      class="mt-0.5 shrink-0 text-gold-700"
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <div class="mt-5 rounded-[1.75rem] bg-denim-900 p-6 text-cream-50 shadow-[var(--shadow-soft)] sm:p-7">
+            <p class="eyebrow text-gold-300">¿Tienes dudas?</p>
+            <p class="mt-4 font-display text-[1.45rem] leading-snug font-medium text-cream-50">
+              Conversemos sobre tus datos.
+            </p>
+            <p class="mt-2 text-sm leading-relaxed text-cream-100/80">
+              Escríbenos y te responderemos lo antes posible.
+            </p>
+            <a href="/contacto" class="btn btn-gold btn-sm mt-5">
+              Ir a contacto
+              <Icon name="arrow-right" size={15} class="icon-arrow" />
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

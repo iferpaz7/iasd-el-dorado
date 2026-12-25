@@ -1,0 +1,72 @@
+---
+import AndeanBand from './AndeanBand.astro';
+import Icon from './Icon.astro';
+import MountainLines from './MountainLines.astro';
+import SymbolMark from './SymbolMark.astro';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  accent?: string;
+  text: string;
+  primaryLabel: string;
+  primaryHref: string;
+  secondaryLabel?: string;
+  secondaryHref?: string;
+}
+
+const {
+  eyebrow = 'Damos el siguiente paso juntos',
+  title,
+  accent,
+  text,
+  primaryLabel,
+  primaryHref,
+  secondaryLabel,
+  secondaryHref
+} = Astro.props;
+---
+
+<section class="bg-cream-50 pt-20 pb-20 md:pt-28 md:pb-28">
+  <div class="shell">
+    <div
+      class="relative isolate overflow-hidden rounded-[2.25rem] bg-denim-900 px-6 py-14 text-cream-50 shadow-[var(--shadow-soft)] sm:px-10 md:rounded-[2.75rem] md:px-14 md:py-20"
+    >
+      <AndeanBand
+        class="absolute inset-x-0 top-0 h-4 w-full text-gold-400/75"
+      />
+      <MountainLines
+        class="pointer-events-none absolute -right-40 -bottom-32 w-[70rem] max-w-none text-cream-50/[0.08]"
+      />
+      <SymbolMark
+        variant="white"
+        class="pointer-events-none absolute top-1/2 -right-10 hidden h-64 w-64 -translate-y-1/2 opacity-90 lg:block xl:right-10 xl:h-72 xl:w-72"
+      />
+
+      <div class="relative max-w-2xl">
+        <p class="eyebrow text-gold-300">{eyebrow}</p>
+        <h2
+          class="display mt-5 text-[clamp(2.1rem,4.4vw,3.6rem)] text-cream-50"
+        >
+          {title}{accent && <>{' '}<em class="text-gold-300">{accent}</em></>}
+        </h2>
+        <p class="mt-5 max-w-xl text-base leading-relaxed text-cream-100/80 md:text-lg">
+          {text}
+        </p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <a href={primaryHref} class="btn btn-gold">
+            {primaryLabel}
+            <Icon name="arrow-right" size={18} class="icon-arrow" />
+          </a>
+          {
+            secondaryLabel && secondaryHref && (
+              <a href={secondaryHref} class="btn btn-ghost-light">
+                {secondaryLabel}
+              </a>
+            )
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

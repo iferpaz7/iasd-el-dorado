@@ -1,0 +1,78 @@
+---
+import Icon from './Icon.astro';
+import MountainLines from './MountainLines.astro';
+import SunMark from './SunMark.astro';
+
+interface Props {
+  eyebrow: string;
+  title: string;
+  accent?: string;
+  description: string;
+  breadcrumb?: string;
+}
+
+const {
+  eyebrow,
+  title,
+  accent,
+  description,
+  breadcrumb = title
+} = Astro.props;
+---
+
+<section
+  class="relative overflow-hidden border-b border-ink-900/8 bg-cream-100 pt-8 pb-16 md:pt-12 md:pb-24"
+>
+  <MountainLines
+    class="pointer-events-none absolute -top-10 -right-28 w-[75rem] max-w-none text-denim-700/[0.09]"
+  />
+  <div
+    class="hero-lines pointer-events-none absolute -bottom-16 -left-16 h-64 w-64 opacity-60 [mask-image:radial-gradient(circle,black,transparent_72%)]"
+    aria-hidden="true"
+  >
+  </div>
+  <SunMark
+    class="animate-sun pointer-events-none absolute top-14 -right-16 hidden h-72 w-72 text-gold-500/35 md:block"
+  />
+
+  <div class="shell relative">
+    <nav aria-label="Miga de pan" class="mb-10">
+      <ol
+        class="flex flex-wrap items-center gap-2 text-xs font-medium tracking-[0.04em] text-ink-600"
+      >
+        <li>
+          <a
+            href="/"
+            class="inline-flex items-center gap-1.5 rounded-sm transition-colors hover:text-denim-800"
+          >
+            <Icon name="home" size={14} />
+            Inicio
+          </a>
+        </li>
+        <li aria-hidden="true">
+          <Icon name="chevron-down" size={13} class="-rotate-90 text-ink-400" />
+        </li>
+        <li>
+          <span aria-current="page" class="text-denim-800">{breadcrumb}</span>
+        </li>
+      </ol>
+    </nav>
+
+    <div class="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-12">
+      <div class="lg:col-span-7 xl:col-span-8">
+        <p class="eyebrow text-gold-700">{eyebrow}</p>
+        <h1
+          class="display mt-5 text-[clamp(2.7rem,6.2vw,5.4rem)] text-denim-900"
+        >
+          {title}{accent && <>{' '}<em class="text-denim-600">{accent}</em></>}
+        </h1>
+      </div>
+      <div class="lg:col-span-5 xl:col-span-4">
+        <p class="text-lg leading-relaxed text-ink-600 md:text-xl">
+          {description}
+        </p>
+        <slot />
+      </div>
+    </div>
+  </div>
+</section>

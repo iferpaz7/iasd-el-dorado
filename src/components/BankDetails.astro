@@ -1,0 +1,81 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+
+interface Props {
+  variant?: 'light' | 'dark';
+}
+
+const { variant = 'light' } = Astro.props;
+const { bankAccounts, onlineUrl } = site.donations;
+const hasData = bankAccounts.length > 0 || Boolean(onlineUrl);
+---
+
+{
+  hasData && (
+    <div
+      class:list={[
+        'rounded-2xl border p-5 sm:p-6',
+        variant === 'dark'
+          ? 'border-white/15 bg-white/[0.06]'
+          : 'border-ink-900/8 bg-cream-100'
+      ]}
+    >
+      <p class="flex items-center gap-2 text-sm font-semibold text-gold-700">
+        <Icon name="landmark" size={17} />
+        Datos para tu donación
+      </p>
+
+      {bankAccounts.length > 0 && (
+        <ul class="mt-4 space-y-4">
+          {bankAccounts.map((account) => (
+            <li
+              class:list={[
+                'rounded-xl border p-4',
+                variant === 'dark'
+                  ? 'border-white/10 bg-denim-950/40'
+                  : 'border-ink-900/8 bg-white'
+              ]}
+            >
+              <p class="text-xs font-semibold tracking-[0.14em] text-gold-700 uppercase">
+                {account.fund}
+              </p>
+              <dl class="mt-2 grid gap-x-6 gap-y-1 text-sm sm:grid-cols-2">
+                <div>
+                  <dt class="text-ink-500">Banco</dt>
+                  <dd class="font-medium text-ink-900">{account.bank}</dd>
+                </div>
+                <div>
+                  <dt class="text-ink-500">Tipo de cuenta</dt>
+                  <dd class="font-medium text-ink-900">{account.accountType}</dd>
+                </div>
+                <div>
+                  <dt class="text-ink-500">Número de cuenta</dt>
+                  <dd class="font-mono font-semibold tracking-wide text-ink-900 select-all">
+                    {account.accountNumber}
+                  </dd>
+                </div>
+                <div>
+                  <dt class="text-ink-500">Titular</dt>
+                  <dd class="font-medium text-ink-900">{account.holder}</dd>
+                </div>
+              </dl>
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {onlineUrl && (
+        <a
+          href={onlineUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary btn-sm mt-4"
+        >
+          Donar en línea
+          <Icon name="arrow-up-right" size={15} />
+        </a>
+      )}
+    </div>
+  )
+}

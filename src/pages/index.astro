@@ -1,0 +1,882 @@
+---
+import { Picture } from 'astro:assets';
+import AndeanBand from '../components/AndeanBand.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Icon from '../components/Icon.astro';
+import MountainLines from '../components/MountainLines.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+import SunMark from '../components/SunMark.astro';
+import SymbolMark from '../components/SymbolMark.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import panorama from '../assets/photos/quito-panorama.jpg';
+import {
+  accentStyles,
+  categoryLabels,
+  featuredPrograms,
+  programs
+} from '../data/programs';
+import { site } from '../data/site';
+import type { IconName } from '../lib/icons';
+
+const featuredCulto = programs.find(
+  (program) => program.slug === 'culto-de-adoracion'
+)!;
+
+const quickLinks: Array<{
+  icon: IconName;
+  title: string;
+  text: string;
+  href: string;
+  cta: string;
+}> = [
+  {
+    icon: 'calendar-days',
+    title: 'Quiero visitar',
+    text: 'Te ayudamos a llegar y te esperamos con gusto.',
+    href: '/visitanos#planifica',
+    cta: 'Planifica tu visita'
+  },
+  {
+    icon: 'book-open',
+    title: 'Quiero estudiar la Biblia',
+    text: 'Te acompañamos a descubrirla a tu ritmo.',
+    href: '/contacto?motivo=biblia',
+    cta: 'Solicitar un estudio'
+  },
+  {
+    icon: 'heart',
+    title: 'Necesito oración',
+    text: 'Cuéntanos tu petición; oraremos por ti.',
+    href: '/contacto?motivo=oracion',
+    cta: 'Pedir oración'
+  },
+  {
+    icon: 'hand-heart',
+    title: 'Quiero donar',
+    text: 'Tu generosidad impulsa la misión.',
+    href: '/donar',
+    cta: 'Cómo donar'
+  }
+];
+
+const firstVisitSteps = [
+  {
+    number: '01',
+    title: 'Llega como estás',
+    text: 'No hay código de vestimenta ni requisitos previos. Si es tu primera vez, escríbenos y te esperamos en la entrada para que no te sientas perdido.'
+  },
+  {
+    number: '02',
+    title: 'Disfruta el sábado',
+    text: 'A las 9:00 estudiamos la Biblia en grupos. A las 10:30 celebramos el culto con alabanza, oración y un mensaje lleno de esperanza.'
+  },
+  {
+    number: '03',
+    title: 'Quédate a conversar',
+    text: 'Al terminar, nos encantará conocerte. Si tienes preguntas o necesitas oración, siempre habrá alguien disponible para escucharte.'
+  }
+];
+
+const values: Array<{ icon: IconName; title: string; text: string }> = [
+  {
+    icon: 'book-open',
+    title: 'La Biblia como brújula',
+    text: 'Creemos que la Palabra de Dios ilumina nuestras decisiones, nuestras familias y nuestra manera de mirar el mundo.'
+  },
+  {
+    icon: 'users',
+    title: 'Comunidad que acompaña',
+    text: 'Nadie debería cargar sus alegrías y tristezas en soledad. Aquí queremos aprender a escuchar, orar y caminar juntos.'
+  },
+  {
+    icon: 'hand-heart',
+    title: 'Fe que sirve',
+    text: 'La esperanza se vuelve tangible cuando visitamos, compartimos y ponemos nuestros dones al servicio de los demás.'
+  }
+];
+
+const dayMap: Record<string, string> = {
+  Sábado: 'Saturday',
+  Miércoles: 'Wednesday'
+};
+
+const address: Record<string, string> = {
+  '@type': 'PostalAddress',
+  addressLocality: site.location.city,
+  addressRegion: site.location.province,
+  addressCountry: 'EC'
+};
+if (site.location.exactAddress) {
+  address.streetAddress = site.location.exactAddress;
+}
+
+const sameAs = [
+  site.contact.instagram,
+  site.contact.facebook,
+  site.contact.youtube
+].filter((url): url is string => Boolean(url));
+
+const jsonLd: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'Church',
+  name: site.legalName,
+  alternateName: site.name,
+  url: site.url,
+  logo: new URL('/brand/adventist-es--denim.svg', site.url).href,
+  image: new URL('/og-image.png', site.url).href,
+  description: site.description,
+  address,
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: site.location.lat,
+    longitude: site.location.lng
+  },
+  hasMap: site.location.mapsUrl,
+  areaServed: {
+    '@type': 'City',
+    name: 'Quito'
+  },
+  openingHoursSpecification: site.services.map((service) => ({
+    '@type': 'OpeningHoursSpecification',
+    name: service.name,
+    dayOfWeek: `https://schema.org/${dayMap[service.day] ?? service.day}`,
+    opens: service.time,
+    closes: service.end
+  })),
+  ...(sameAs.length > 0 ? { sameAs } : {})
+};
+---
+
+<BaseLayout title="Inicio" description={site.description} jsonLd={jsonLd}>
+  <!-- HERO -->
+  <section
+    class="relative overflow-hidden bg-cream-50 pt-10 pb-20 sm:pt-14 md:pt-20 md:pb-28"
+  >
+    <div
+      class="hero-lines pointer-events-none absolute top-0 left-0 h-[32rem] w-[32rem] opacity-50 [mask-image:radial-gradient(circle_at_top_left,black,transparent_70%)]"
+      aria-hidden="true"
+    >
+    </div>
+    <MountainLines
+      class="pointer-events-none absolute -right-40 -bottom-12 w-[80rem] max-w-none text-denim-700/[0.07]"
+    />
+
+    <div class="shell relative">
+      <div class="grid items-center gap-16 lg:grid-cols-12 lg:gap-8">
+        <div class="lg:col-span-7">
+          <p class="eyebrow animate-rise text-gold-700">
+            Iglesia Adventista del Séptimo Día · El Dorado, Quito
+          </p>
+
+          <h1
+            class="display animate-rise delay-1 mt-6 text-[clamp(2.85rem,6vw,5.35rem)] text-denim-900"
+          >
+            <span class="block">Hay un lugar</span>
+            <span class="block">
+              <em class="relative inline-block text-denim-600"
+                >para ti<svg
+                  class="absolute -bottom-2 left-0 h-3 w-full text-gold-400 sm:-bottom-3"
+                  viewBox="0 0 200 12"
+                  preserveAspectRatio="none"
+                  fill="none"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M3 8.5C36 3.5 82 2 128 5c25 1.6 46 3.1 69 1"
+                    stroke="currentColor"
+                    stroke-width="3.6"
+                    stroke-linecap="round"></path>
+                </svg></em
+              > en El Dorado.
+            </span>
+          </h1>
+
+          <p
+            class="animate-rise delay-2 mt-7 max-w-xl text-lg leading-relaxed text-ink-600 md:text-xl"
+          >
+            Somos una familia que cree en la esperanza y camina con la Biblia.
+            Cada sábado abrimos las puertas para adorar, crecer y servir juntos.
+            No necesitas tenerlo todo resuelto: <strong
+              class="font-semibold text-ink-800">ven como estás</strong
+            >.
+          </p>
+
+          <div
+            class="animate-rise delay-3 mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap"
+          >
+            <a href="/visitanos#planifica" class="btn btn-primary">
+              Planifica tu visita
+              <Icon name="arrow-right" size={18} class="icon-arrow" />
+            </a>
+            <a href="/programas" class="btn btn-outline">
+              Conoce nuestros programas
+              <Icon name="arrow-up-right" size={17} />
+            </a>
+          </div>
+
+          <ul
+            class="animate-rise delay-4 mt-8 flex flex-wrap gap-x-6 gap-y-2.5 text-sm text-ink-600"
+          >
+            <li class="flex items-center gap-2">
+              <Icon name="check" size={16} class="text-gold-700" />
+              Sin costo ni compromiso
+            </li>
+            <li class="flex items-center gap-2">
+              <Icon name="check" size={16} class="text-gold-700" />
+              Niños bienvenidos
+            </li>
+            <li class="flex items-center gap-2">
+              <Icon name="check" size={16} class="text-gold-700" />
+              Ven como estás
+            </li>
+          </ul>
+        </div>
+
+        <div class="animate-rise-late lg:col-span-5">
+          <div class="relative mx-auto max-w-[30rem] lg:mr-0 lg:ml-auto">
+            <SunMark
+              class="animate-sun absolute -top-10 -right-2 h-28 w-28 text-gold-500/70 sm:-right-6 sm:h-36 sm:w-36"
+            />
+
+            <div
+              class="relative ml-8 overflow-hidden rounded-t-[13rem] rounded-b-[2.5rem] border-[6px] border-white bg-denim-100 shadow-[var(--shadow-soft)] sm:ml-12"
+            >
+              <Picture
+                src={panorama}
+                formats={['avif', 'webp']}
+                widths={[480, 720, 1080]}
+                sizes="(min-width: 1024px) 460px, (min-width: 640px) 560px, 86vw"
+                alt="Casas de colores en las laderas de Quito, Ecuador"
+                class="h-[27rem] w-full object-cover object-[58%_62%] sm:h-[33rem] lg:h-[35rem]"
+                loading="eager"
+                fetchpriority="high"
+              />
+              <div
+                class="absolute inset-0 bg-linear-to-t from-denim-950/75 via-denim-950/10 to-transparent"
+                aria-hidden="true"
+              >
+              </div>
+              <div
+                class="absolute inset-x-0 bottom-0 pr-5 pb-12 pl-[4.75rem] sm:pb-12 sm:pl-[4.3rem]"
+              >
+                <p
+                  class="text-[0.65rem] font-semibold tracking-[0.2em] text-gold-300 uppercase"
+                >
+                  Quito, Ecuador
+                </p>
+                <p
+                  class="mt-1.5 max-w-[12rem] font-display text-[1.55rem] leading-[1.1] font-medium text-cream-50"
+                >
+                  Entre montañas, una comunidad que espera.
+                </p>
+              </div>
+            </div>
+
+            <!-- Columna del sábado -->
+            <div
+              class="absolute top-9 bottom-16 left-0 flex w-[5.6rem] flex-col items-center justify-between rounded-[2.8rem] bg-gold-400 px-2 py-6 text-ink-900 shadow-[var(--shadow-soft)] sm:w-[6.2rem]"
+            >
+              <SymbolMark variant="denim" class="h-11 w-11 sm:h-12 sm:w-12" />
+              <p
+                class="vertical-text text-[0.64rem] font-bold tracking-[0.28em] uppercase"
+              >
+                Sábado · día de esperanza
+              </p>
+              <span
+                class="flex h-11 w-11 items-center justify-center rounded-full bg-denim-900 text-cream-50"
+              >
+                <Icon name="sunrise" size={20} />
+              </span>
+            </div>
+
+            <div
+              class="absolute -right-1 -bottom-7 flex items-center gap-3 rounded-2xl border border-ink-900/8 bg-white px-4 py-3 shadow-[var(--shadow-soft)] sm:right-4"
+            >
+              <span
+                class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-denim-50 text-denim-700"
+              >
+                <Icon name="clock" size={19} />
+              </span>
+              <span>
+                <span
+                  class="block text-[0.62rem] font-semibold tracking-[0.16em] text-gold-700 uppercase"
+                  >Culto de adoración</span
+                >
+                <span
+                  class="block font-display text-lg leading-tight font-medium text-denim-900"
+                  >Sábados · 10:30</span
+                >
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIMEROS PASOS -->
+  <section
+    class="border-y border-ink-900/8 bg-cream-100 py-10 md:py-12"
+    aria-label="Primeros pasos"
+  >
+    <div class="shell grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        quickLinks.map((item) => (
+          <a
+            href={item.href}
+            class="group flex flex-col rounded-2xl border border-ink-900/8 bg-white p-5 shadow-[var(--shadow-card)] transition duration-500 hover:-translate-y-1 hover:border-gold-300 hover:shadow-[var(--shadow-soft)]"
+          >
+            <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-cream-100 text-denim-700 transition duration-300 group-hover:bg-denim-600 group-hover:text-cream-50">
+              <Icon name={item.icon} size={21} />
+            </span>
+            <h2 class="mt-4 font-display text-[1.35rem] leading-tight font-medium tracking-[-0.02em] text-denim-900">
+              {item.title}
+            </h2>
+            <p class="mt-1.5 text-sm leading-relaxed text-ink-600">
+              {item.text}
+            </p>
+            <span class="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-denim-700">
+              {item.cta}
+              <Icon
+                name="arrow-right"
+                size={15}
+                class="transition duration-300 group-hover:translate-x-1"
+              />
+            </span>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- HORARIOS -->
+  <section class="section bg-cream-50" id="horarios">
+    <div class="shell">
+      <div
+        class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between"
+      >
+        <div class="max-w-2xl">
+          <p class="eyebrow text-gold-700">Nos reunimos cada semana</p>
+          <h2
+            class="display mt-5 text-[clamp(2.3rem,4.6vw,3.9rem)] text-denim-900"
+          >
+            Tu sábado <em class="text-denim-600">empieza aquí</em>.
+          </h2>
+          <p class="mt-5 text-lg leading-relaxed text-ink-600">
+            Un día para descansar de la prisa, estudiar la Biblia y encontrarte
+            con personas que quieren caminar contigo. Estos son nuestros
+            encuentros principales.
+          </p>
+        </div>
+        <a href="/visitanos#horarios" class="link-arrow shrink-0">
+          Todos los horarios
+          <Icon name="arrow-up-right" size={16} />
+        </a>
+      </div>
+
+      <div class="mt-12 grid gap-5 md:grid-cols-3">
+        {site.services.map((service) => <ServiceCard service={service} />)}
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRAMAS -->
+  <section class="section relative overflow-hidden bg-cream-100" id="programas">
+    <div class="shell relative">
+      <div
+        class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between"
+      >
+        <div class="max-w-2xl">
+          <p class="eyebrow text-gold-700">Programas y ministerios</p>
+          <h2
+            class="display mt-5 text-[clamp(2.3rem,4.6vw,3.9rem)] text-denim-900"
+          >
+            Una semana llena de <em class="text-denim-600">encuentros</em>.
+          </h2>
+          <p class="mt-5 text-lg leading-relaxed text-ink-600">
+            Del estudio de la Biblia a la aventura de los clubes infantiles:
+            hay espacios para cada edad y cada etapa de la vida. Descubre dónde
+            encajas.
+          </p>
+        </div>
+        <a href="/programas" class="btn btn-outline shrink-0">
+          Ver los 10 programas
+          <Icon name="arrow-right" size={17} class="icon-arrow" />
+        </a>
+      </div>
+
+      <div class="mt-12 grid gap-5 lg:grid-cols-12">
+        <article
+          class="relative flex h-full flex-col overflow-hidden rounded-[2rem] bg-denim-900 p-7 text-cream-50 shadow-[var(--shadow-soft)] sm:p-10 lg:col-span-5"
+        >
+          <AndeanBand
+            class="absolute inset-x-0 top-0 h-3 w-full text-gold-400/80"
+          />
+          <SunMark
+            class="pointer-events-none absolute -right-10 -bottom-10 h-56 w-56 text-gold-400/20"
+          />
+
+          <div class="relative flex h-full flex-col">
+            <div class="flex items-center justify-between gap-4">
+              <span
+                class="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-gold-400 text-ink-900"
+              >
+                <Icon name="sunrise" size={24} />
+              </span>
+              <span
+                class="rounded-full border border-cream-50/20 px-3 py-1 text-[0.64rem] font-semibold tracking-[0.16em] text-gold-300 uppercase"
+              >
+                Programa destacado
+              </span>
+            </div>
+
+            <p
+              class="mt-8 text-[0.7rem] font-semibold tracking-[0.2em] text-gold-300 uppercase"
+            >
+              Sábados · 10:30 – 12:00
+            </p>
+            <h3
+              class="display mt-3 text-[clamp(2.4rem,4vw,3.5rem)] text-cream-50"
+            >
+              Culto de <em class="text-gold-300">adoración</em>
+            </h3>
+            <p class="mt-3 font-display text-xl leading-snug text-gold-200 italic">
+              {featuredCulto.tagline}
+            </p>
+            <p
+              class="mt-4 max-w-md text-[0.98rem] leading-relaxed text-cream-100/80"
+            >
+              Alabanzas, oración y un mensaje bíblico lleno de esperanza. Un
+              espacio para descansar de la rutina, encontrarte con Dios y con
+              personas que quieren caminar contigo.
+            </p>
+
+            <div
+              class="mt-8 rounded-2xl border border-cream-50/12 bg-white/[0.06] p-4"
+            >
+              <div class="flex items-center gap-3">
+                <span
+                  class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-gold-300"
+                >
+                  <Icon name="calendar-days" size={19} />
+                </span>
+                <div>
+                  <p
+                    class="text-[0.62rem] font-semibold tracking-[0.16em] text-gold-300 uppercase"
+                  >
+                    Cada sábado
+                  </p>
+                  <p
+                    class="font-display text-lg leading-tight font-medium text-cream-50"
+                  >
+                    10:30 – 12:00
+                  </p>
+                </div>
+                <span
+                  class="ml-auto text-right text-xs leading-snug text-cream-100/70"
+                >
+                  Escuela Sabática<br />9:00 – 10:15
+                </span>
+              </div>
+            </div>
+
+            <div class="mt-auto flex flex-wrap gap-3 pt-8">
+              <a href="/programas#culto-de-adoracion" class="btn btn-gold">
+                Conoce este programa
+                <Icon name="arrow-right" size={17} class="icon-arrow" />
+              </a>
+              <a href="/visitanos#planifica" class="btn btn-ghost-light">
+                Quiero visitar
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <div class="grid gap-5 sm:grid-cols-2 lg:col-span-7">
+          {
+            featuredPrograms.map((program) => {
+              const accent = accentStyles[program.accent];
+              return (
+                <a
+                  href={`/programas#${program.slug}`}
+                  class="group relative flex h-full flex-col overflow-hidden rounded-[1.6rem] border border-ink-900/8 bg-white p-6 shadow-[var(--shadow-card)] transition duration-500 hover:-translate-y-1 hover:shadow-[var(--shadow-soft)]"
+                >
+                  <span
+                    class:list={[
+                      'absolute inset-x-0 top-0 h-1',
+                      accent.bar
+                    ]}
+                    aria-hidden="true"
+                  />
+                  <div class="flex items-center justify-between gap-4">
+                    <span
+                      class:list={[
+                        'flex h-11 w-11 items-center justify-center rounded-xl',
+                        accent.iconWrap
+                      ]}
+                    >
+                      <Icon name={program.icon} size={21} />
+                    </span>
+                    <span class="text-[0.64rem] font-semibold tracking-[0.16em] text-ink-500 uppercase">
+                      {categoryLabels[program.category]}
+                    </span>
+                  </div>
+
+                  <h3 class="mt-5 font-display text-[1.45rem] leading-tight font-medium tracking-[-0.02em] text-denim-900">
+                    {program.name}
+                  </h3>
+                  <p class="mt-2 font-display text-[1.05rem] leading-snug text-denim-700 italic">
+                    {program.tagline}
+                  </p>
+
+                  <div class="mt-auto flex items-end justify-between gap-4 border-t border-ink-900/8 pt-5 sm:mt-6">
+                    <p class="flex items-start gap-2 text-xs leading-snug font-medium text-ink-600">
+                      <Icon
+                        name="clock"
+                        size={14}
+                        class="mt-0.5 shrink-0 text-gold-700"
+                      />
+                      <span>{program.schedule}</span>
+                    </p>
+                    <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-cream-100 text-denim-700 transition duration-300 group-hover:bg-denim-600 group-hover:text-cream-50">
+                      <Icon name="arrow-up-right" size={16} />
+                    </span>
+                  </div>
+                </a>
+              );
+            })
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRIMERA VISITA -->
+  <section class="section bg-cream-50" id="primera-visita">
+    <div class="shell grid gap-14 lg:grid-cols-12 lg:items-start lg:gap-12">
+      <div class="lg:col-span-5">
+        <p class="eyebrow text-gold-700">Tu primera visita</p>
+        <h2
+          class="display mt-5 text-[clamp(2.3rem,4.4vw,3.7rem)] text-denim-900"
+        >
+          Ven como estás. <em class="text-denim-600">Nosotros te esperamos.</em>
+        </h2>
+        <p class="mt-5 text-lg leading-relaxed text-ink-600">
+          Sabemos que llegar por primera vez a una iglesia puede dar nervios.
+          Por eso queremos hacerlo sencillo: alguien te recibe, te acompaña y
+          te ayuda a sentirte en casa.
+        </p>
+
+        <blockquote
+          class="mt-8 border-l-2 border-gold-400 pl-5 font-display text-[1.35rem] leading-snug text-denim-800 italic"
+        >
+          «Me alegré cuando me dijeron: “Vamos a la casa de Jehová”.»
+          <footer
+            class="mt-2 font-sans text-xs font-semibold tracking-[0.14em] text-gold-700 uppercase not-italic"
+          >
+            Salmos 122:1
+          </footer>
+        </blockquote>
+
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+          <a href="/visitanos#planifica" class="btn btn-primary">
+            Planifica tu visita
+            <Icon name="calendar-days" size={17} />
+          </a>
+          <a href="/visitanos#preguntas" class="btn btn-outline">
+            Preguntas frecuentes
+          </a>
+        </div>
+      </div>
+
+      <div class="space-y-4 lg:col-span-7">
+        {
+          firstVisitSteps.map((step, index) => (
+            <div
+              class:list={[
+                'group flex gap-5 rounded-[1.75rem] border border-ink-900/8 bg-white p-6 shadow-[var(--shadow-card)] transition duration-500 hover:border-gold-300 sm:gap-7 sm:p-7',
+                index === 1 && 'lg:ml-10',
+                index === 2 && 'lg:ml-4'
+              ]}
+            >
+              <span
+                class="font-display text-[2.6rem] leading-none font-light tracking-[-0.04em] text-gold-600 sm:text-[3.2rem]"
+                aria-hidden="true"
+              >
+                {step.number}
+              </span>
+              <div>
+                <h3 class="font-display text-[1.6rem] leading-tight font-medium tracking-[-0.02em] text-denim-900">
+                  {step.title}
+                </h3>
+                <p class="mt-2 text-[0.98rem] leading-relaxed text-ink-600">
+                  {step.text}
+                </p>
+              </div>
+            </div>
+          ))
+        }
+
+        <div
+          class="flex flex-col gap-4 rounded-[1.75rem] bg-denim-50 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-7"
+        >
+          <div class="flex items-center gap-4">
+            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-denim-600 text-cream-50">
+              <Icon name="clock" size={22} />
+            </span>
+            <div>
+              <p class="text-[0.66rem] font-semibold tracking-[0.16em] text-gold-700 uppercase">
+                Te esperamos
+              </p>
+              <p class="font-display text-xl leading-tight font-medium text-denim-900">
+                Sábados · 9:00 Escuela Sabática · 10:30 Culto
+              </p>
+            </div>
+          </div>
+          <a href="/visitanos#horarios" class="link-arrow shrink-0 text-sm">
+            Ver horarios
+            <Icon name="arrow-up-right" size={15} />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IDENTIDAD -->
+  <section class="section bg-cream-100">
+    <div class="shell grid gap-14 lg:grid-cols-12 lg:items-center lg:gap-16">
+      <div class="lg:col-span-6">
+        <p class="eyebrow text-gold-700">Nuestra comunidad</p>
+        <h2
+          class="display mt-5 text-[clamp(2.3rem,4.4vw,3.7rem)] text-denim-900"
+        >
+          Una familia mundial, con los pies en <em class="text-denim-600"
+            >El Dorado</em
+          >.
+        </h2>
+        <p class="mt-5 text-lg leading-relaxed text-ink-600">
+          Somos parte de la Iglesia Adventista del Séptimo Día, una comunidad
+          presente en todo el mundo. Creemos que la Biblia es la Palabra de
+          Dios, que Jesús es la esperanza que el mundo necesita y que el sábado
+          es un regalo para descansar y encontrarnos con Él.
+        </p>
+        <p class="mt-4 text-[1.02rem] leading-relaxed text-ink-600">
+          No somos perfectos ni pretendemos tener todas las respuestas. Somos
+          personas comunes que descubrieron que la gracia de Dios transforma la
+          vida y nos invita a amar, escuchar y servir a quienes tenemos cerca.
+        </p>
+        <a href="/programas" class="link-arrow mt-7">
+          Descubre cómo puedes participar
+          <Icon name="arrow-up-right" size={16} />
+        </a>
+      </div>
+
+      <div class="space-y-4 lg:col-span-6">
+        {
+          values.map((value) => (
+            <div class="flex items-start gap-5 rounded-[1.5rem] border border-ink-900/8 bg-white p-5 shadow-[var(--shadow-card)] sm:p-6">
+              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gold-100 text-gold-800">
+                <Icon name={value.icon} size={22} />
+              </span>
+              <div>
+                <h3 class="font-display text-[1.45rem] leading-tight font-medium tracking-[-0.02em] text-denim-900">
+                  {value.title}
+                </h3>
+                <p class="mt-1.5 text-[0.95rem] leading-relaxed text-ink-600">
+                  {value.text}
+                </p>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- DONACIÓN -->
+  <section class="section bg-cream-50">
+    <div class="shell">
+      <div
+        class="relative overflow-hidden rounded-[2.25rem] bg-gold-100 p-7 sm:p-10 md:rounded-[2.75rem] lg:p-16"
+      >
+        <SunMark
+          class="pointer-events-none absolute -top-16 -right-16 h-72 w-72 text-gold-500/30"
+        />
+        <div
+          class="hero-lines pointer-events-none absolute -bottom-10 -left-10 h-56 w-56 opacity-40 [mask-image:radial-gradient(circle,black,transparent_70%)]"
+          aria-hidden="true"
+        >
+        </div>
+
+        <div class="relative grid gap-10 lg:grid-cols-12 lg:items-center lg:gap-14">
+          <div class="lg:col-span-7">
+            <p class="eyebrow text-gold-800">Generosidad que transforma</p>
+            <h2
+              class="display mt-5 text-[clamp(2.3rem,4.4vw,3.8rem)] text-denim-900"
+            >
+              Tu generosidad hace posible <em class="text-gold-700"
+                >la misión</em
+              >.
+            </h2>
+            <p class="mt-5 max-w-xl text-lg leading-relaxed text-ink-700">
+              El diezmo y las ofrendas son una respuesta de gratitud a Dios y
+              una forma concreta de sostener la predicación, acompañar a las
+              familias y servir a quienes más lo necesitan. Cada aporte, grande
+              o pequeño, cuenta.
+            </p>
+
+            <ul class="mt-7 grid gap-3 text-[0.95rem] text-ink-700 sm:grid-cols-2">
+              <li class="flex items-center gap-2.5">
+                <Icon name="check" size={17} class="shrink-0 text-gold-700" />
+                Totalmente voluntario
+              </li>
+              <li class="flex items-center gap-2.5">
+                <Icon name="check" size={17} class="shrink-0 text-gold-700" />
+                Sin cobros automáticos en línea
+              </li>
+              <li class="flex items-center gap-2.5">
+                <Icon name="check" size={17} class="shrink-0 text-gold-700" />
+                Puedes elegir el destino
+              </li>
+              <li class="flex items-center gap-2.5">
+                <Icon name="check" size={17} class="shrink-0 text-gold-700" />
+                Comprobante al coordinar tu aporte
+              </li>
+            </ul>
+
+            <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <a href="/donar" class="btn btn-primary">
+                Quiero donar
+                <Icon name="heart" size={17} />
+              </a>
+              <a href="/donar#fondos" class="btn btn-outline">
+                Conoce los fondos
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div
+              class="rounded-[1.75rem] border border-gold-200 bg-white p-6 shadow-[var(--shadow-soft)] sm:p-7"
+            >
+              <p
+                class="text-[0.66rem] font-semibold tracking-[0.18em] text-gold-700 uppercase"
+              >
+                Tres formas de sumarte
+              </p>
+              <ul class="mt-5 divide-y divide-ink-900/8">
+                {
+                  site.donations.funds.map((fund) => (
+                    <li class="flex items-start gap-4 py-4 first:pt-0 last:pb-0">
+                      <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gold-100 text-gold-800">
+                        <Icon name={fund.icon} size={19} />
+                      </span>
+                      <div>
+                        <h3 class="font-display text-[1.25rem] leading-tight font-medium text-denim-900">
+                          {fund.name}
+                        </h3>
+                        <p class="mt-1 text-sm leading-relaxed text-ink-600">
+                          {fund.summary}
+                        </p>
+                      </div>
+                    </li>
+                  ))
+                }
+              </ul>
+              <a href="/donar#compromiso" class="link-arrow mt-5 text-sm">
+                Registrar mi compromiso
+                <Icon name="arrow-up-right" size={15} />
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="section bg-cream-100" id="contacto">
+    <div class="shell grid gap-12 lg:grid-cols-12 lg:items-start lg:gap-14">
+      <div class="lg:col-span-5">
+        <p class="eyebrow text-gold-700">Estamos para escucharte</p>
+        <h2
+          class="display mt-5 text-[clamp(2.3rem,4.4vw,3.7rem)] text-denim-900"
+        >
+          Da el primer paso. <em class="text-denim-600">Hablemos.</em>
+        </h2>
+        <p class="mt-5 text-lg leading-relaxed text-ink-600">
+          ¿Tienes una pregunta, una petición de oración o ganas de visitarnos?
+          Escríbenos. Alguien de nuestro equipo leerá tu mensaje y te responderá
+          con cariño.
+        </p>
+
+        <ul class="mt-8 space-y-4">
+          <li class="flex items-start gap-4">
+            <span
+              class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white text-denim-700 shadow-[var(--shadow-card)]"
+            >
+              <Icon name="message-circle" size={20} />
+            </span>
+            <div>
+              <p class="font-semibold text-ink-900">Cuéntanos qué necesitas</p>
+              <p class="mt-0.5 text-sm leading-relaxed text-ink-600">
+                Visitar, estudiar la Biblia, pedir oración, servir o donar.
+              </p>
+            </div>
+          </li>
+          <li class="flex items-start gap-4">
+            <span
+              class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white text-denim-700 shadow-[var(--shadow-card)]"
+            >
+              <Icon name="shield-check" size={20} />
+            </span>
+            <div>
+              <p class="font-semibold text-ink-900">Tus datos están seguros</p>
+              <p class="mt-0.5 text-sm leading-relaxed text-ink-600">
+                Solo los usamos para responderte. Lee nuestra
+                <a
+                  href="/privacidad"
+                  class="font-medium text-denim-700 underline decoration-gold-400 decoration-2 underline-offset-2"
+                  >política de privacidad</a
+                >.
+              </p>
+            </div>
+          </li>
+          <li class="flex items-start gap-4">
+            <span
+              class="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white text-denim-700 shadow-[var(--shadow-card)]"
+            >
+              <Icon name="map-pin" size={20} />
+            </span>
+            <div>
+              <p class="font-semibold text-ink-900">
+                {site.location.exactAddress || `${site.location.sector} · ${site.location.city}`}
+              </p>
+              <p class="mt-0.5 text-sm leading-relaxed text-ink-600">
+                {
+                  site.location.exactAddress
+                    ? `${site.location.sector} · ${site.location.city}. `
+                    : ''
+                }<a
+                  href="/visitanos#ubicacion"
+                  class="font-medium text-denim-700 underline decoration-gold-400 decoration-2 underline-offset-2"
+                  >Mira cómo llegar y qué esperar</a
+                >.
+              </p>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-7">
+        <ContactForm idPrefix="inicio-contacto" />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { initForms } from '../scripts/forms';
+
+  initForms();
+</script>

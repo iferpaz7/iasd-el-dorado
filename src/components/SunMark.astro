@@ -1,0 +1,43 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className = '' } = Astro.props;
+const rays = Array.from({ length: 24 }, (_, index) => {
+  const angle = (index * 360) / 24;
+  const long = index % 2 === 0;
+
+  return {
+    angle,
+    inner: 27,
+    outer: long ? 52 : 43,
+    width: long ? 1.8 : 1.2
+  };
+});
+---
+
+<svg
+  viewBox="0 0 120 120"
+  fill="none"
+  aria-hidden="true"
+  class={className}
+>
+  <circle cx="60" cy="60" r="19" stroke="currentColor" stroke-width="1.8"></circle>
+  <circle cx="60" cy="60" r="13" stroke="currentColor" stroke-width="1"></circle>
+  <circle cx="60" cy="60" r="3" fill="currentColor"></circle>
+  {
+    rays.map((ray) => (
+      <line
+        x1="60"
+        y1={60 - ray.inner}
+        x2="60"
+        y2={60 - ray.outer}
+        stroke="currentColor"
+        stroke-width={ray.width}
+        stroke-linecap="round"
+        transform={`rotate(${ray.angle} 60 60)`}
+      />
+    ))
+  }
+</svg>

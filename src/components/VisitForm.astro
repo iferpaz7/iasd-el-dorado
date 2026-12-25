@@ -1,0 +1,281 @@
+---
+import AndeanBand from './AndeanBand.astro';
+import Icon from './Icon.astro';
+
+const p = (name: string): string => `visita-${name}`;
+
+const needs = [
+  'Que me esperen en la entrada',
+  'Indicaciones para llegar',
+  'Asistiré con niños',
+  'Prefiero que me contacten antes'
+];
+---
+
+<div data-form-root="plan-visita">
+  <form
+    id="visita-form"
+    name="plan-visita"
+    method="POST"
+    action="/gracias"
+    data-form="plan-visita"
+    data-form-label="Plan de visita"
+    data-netlify="true"
+    data-netlify-honeypot="bot-field"
+    novalidate
+    class="rounded-[1.75rem] border border-ink-900/8 bg-white p-6 shadow-[var(--shadow-card)] sm:p-8 md:p-10"
+  >
+    <input type="hidden" name="form-name" value="plan-visita" />
+    <p class="hidden" aria-hidden="true">
+      <label>No completes este campo: <input type="text" name="bot-field" tabindex="-1" autocomplete="off" /></label>
+    </p>
+
+    <p class="eyebrow text-gold-700">Tu primera visita</p>
+    <h2
+      class="mt-3 font-display text-[2rem] leading-[1.05] font-medium tracking-[-0.03em] text-denim-900 sm:text-[2.35rem]"
+    >
+      Planifica tu visita
+    </h2>
+    <p class="mt-3 max-w-xl text-[0.98rem] leading-relaxed text-ink-600">
+      Cuéntanos cuándo te gustaría venir. Te escribiremos para confirmar tu
+      visita y ayudarte con todo lo que necesites para llegar tranquilo.
+    </p>
+
+    <div
+      data-form-alert
+      role="alert"
+      hidden
+      class="mt-6 rounded-2xl border border-clay-200 bg-clay-50 px-4 py-3 text-sm font-medium text-clay-800"
+    >
+    </div>
+
+    <div class="mt-7 grid gap-5 sm:grid-cols-2">
+      <div>
+        <label for={p('nombre')} class="field-label">
+          Nombre <span class="text-clay-600" aria-hidden="true">*</span><span class="sr-only"> (obligatorio)</span>
+        </label>
+        <input
+          id={p('nombre')}
+          name="nombre"
+          type="text"
+          autocomplete="name"
+          required
+          minlength="2"
+          maxlength="80"
+          placeholder="¿Cómo te llamas?"
+          class="field-input"
+          data-field
+          data-validate="nombre"
+          aria-describedby={`${p('nombre')}-error`}
+        />
+        <p id={`${p('nombre')}-error`} class="field-error" data-error-for={p('nombre')} hidden></p>
+      </div>
+
+      <div>
+        <label for={p('email')} class="field-label">
+          Correo electrónico <span class="text-clay-600" aria-hidden="true">*</span><span class="sr-only"> (obligatorio)</span>
+        </label>
+        <input
+          id={p('email')}
+          name="email"
+          type="email"
+          autocomplete="email"
+          inputmode="email"
+          required
+          maxlength="120"
+          placeholder="nombre@correo.com"
+          class="field-input"
+          data-field
+          data-validate="email"
+          aria-describedby={`${p('email')}-error`}
+        />
+        <p id={`${p('email')}-error`} class="field-error" data-error-for={p('email')} hidden></p>
+      </div>
+
+      <div>
+        <label for={p('telefono')} class="field-label">
+          Teléfono o WhatsApp
+          <span class="ml-1 text-xs font-normal text-ink-500">(opcional)</span>
+        </label>
+        <input
+          id={p('telefono')}
+          name="telefono"
+          type="tel"
+          autocomplete="tel"
+          inputmode="tel"
+          maxlength="24"
+          placeholder="+593 99 000 0000"
+          class="field-input"
+          data-field
+          data-validate="tel"
+          aria-describedby={`${p('telefono')}-error`}
+        />
+        <p id={`${p('telefono')}-error`} class="field-error" data-error-for={p('telefono')} hidden></p>
+      </div>
+
+      <div>
+        <label for={p('fecha')} class="field-label">
+          Fecha que te gustaría venir
+          <span class="ml-1 text-xs font-normal text-ink-500">(opcional)</span>
+        </label>
+        <input
+          id={p('fecha')}
+          name="fecha_preferida"
+          type="date"
+          class="field-input"
+          data-field
+          data-validate="fecha"
+          aria-describedby={`${p('fecha')}-error`}
+        />
+        <p id={`${p('fecha')}-error`} class="field-error" data-error-for={p('fecha')} hidden></p>
+      </div>
+
+      <div>
+        <label for={p('acompanantes')} class="field-label">
+          ¿Con quién vendrás?
+        </label>
+        <select id={p('acompanantes')} name="acompanantes" class="field-select">
+          <option value="Solo/a">Solo/a</option>
+          <option value="En pareja">En pareja</option>
+          <option value="Con mi familia">Con mi familia</option>
+          <option value="Con amigos">Con amigos</option>
+          <option value="Con un grupo">Con un grupo</option>
+        </select>
+      </div>
+
+      <div>
+        <label for={p('primera-vez')} class="field-label">
+          ¿Será tu primera vez? <span class="text-clay-600" aria-hidden="true">*</span><span class="sr-only"> (obligatorio)</span>
+        </label>
+        <select
+          id={p('primera-vez')}
+          name="primera_visita"
+          required
+          class="field-select"
+          data-field
+          data-validate="seleccion"
+          aria-describedby={`${p('primera-vez')}-error`}
+        >
+          <option value="">Elige una opción</option>
+          <option value="Sí, será mi primera vez">Sí, será mi primera vez</option>
+          <option value="No, ya he asistido antes">No, ya he asistido antes</option>
+        </select>
+        <p id={`${p('primera-vez')}-error`} class="field-error" data-error-for={p('primera-vez')} hidden></p>
+      </div>
+
+      <fieldset class="sm:col-span-2">
+        <legend class="field-label">
+          ¿Hay algo que podamos preparar para ti?
+          <span class="ml-1 text-xs font-normal text-ink-500">(opcional)</span>
+        </legend>
+        <div class="mt-1 grid gap-2.5 sm:grid-cols-2">
+          {
+            needs.map((need) => (
+              <label class="flex cursor-pointer items-start gap-3 rounded-xl border border-ink-900/8 bg-cream-50 p-3.5 text-sm leading-snug text-ink-700 transition hover:border-denim-300 has-[:checked]:border-denim-400 has-[:checked]:bg-denim-50">
+                <input
+                  type="checkbox"
+                  name="necesidades"
+                  value={need}
+                  class="mt-0.5 h-4 w-4 shrink-0 accent-denim-600"
+                />
+                <span>{need}</span>
+              </label>
+            ))
+          }
+        </div>
+      </fieldset>
+
+      <div class="sm:col-span-2">
+        <label for={p('mensaje')} class="field-label">
+          ¿Algo más que debamos saber?
+          <span class="ml-1 text-xs font-normal text-ink-500">(opcional)</span>
+        </label>
+        <textarea
+          id={p('mensaje')}
+          name="mensaje"
+          rows="3"
+          maxlength="1000"
+          placeholder="Por ejemplo, las edades de tus hijos o si necesitas algún apoyo especial…"
+          class="field-textarea"
+        ></textarea>
+      </div>
+
+      <div class="sm:col-span-2">
+        <div class="flex items-start gap-3">
+          <input
+            id={p('consentimiento')}
+            name="consentimiento"
+            type="checkbox"
+            value="Sí, autorizo el tratamiento de mis datos para coordinar mi visita."
+            required
+            class="mt-0.5 h-5 w-5 shrink-0 rounded border-ink-300 accent-denim-600"
+            data-field
+            data-validate="consent"
+            aria-describedby={`${p('consentimiento')}-error`}
+          />
+          <label for={p('consentimiento')} class="text-sm leading-relaxed text-ink-700">
+            Autorizo a IASD El Dorado a usar mis datos para coordinar mi visita,
+            conforme a la
+            <a href="/privacidad" class="font-medium text-denim-700 underline decoration-gold-400 decoration-2 underline-offset-2 hover:text-denim-900">política de privacidad</a>.
+            <span class="text-clay-600" aria-hidden="true">*</span>
+          </label>
+        </div>
+        <p id={`${p('consentimiento')}-error`} class="field-error" data-error-for={p('consentimiento')} hidden></p>
+      </div>
+    </div>
+
+    <div class="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <p class="text-xs leading-relaxed text-ink-500">
+        Los campos con <span class="text-clay-600" aria-hidden="true">*</span> son obligatorios.
+      </p>
+      <button type="submit" class="btn btn-primary w-full shrink-0 sm:w-auto">
+        <span data-submit-label>Quiero visitarlos</span>
+        <span data-submit-icon><Icon name="arrow-right" size={17} class="icon-arrow" /></span>
+        <span data-submit-spinner hidden><Icon name="loader-circle" size={17} class="animate-spin" /></span>
+      </button>
+    </div>
+    <p class="sr-only" role="status" aria-live="polite" data-status></p>
+  </form>
+
+  <div
+    id="visita-exito"
+    data-form-success
+    hidden
+    tabindex="-1"
+    class="relative overflow-hidden rounded-[1.75rem] bg-denim-900 p-7 text-cream-50 shadow-[var(--shadow-soft)] sm:p-9 md:p-10"
+  >
+    <AndeanBand class="absolute inset-x-0 top-0 h-2.5 w-full text-gold-400/80" />
+    <span class="mt-2 inline-flex h-14 w-14 items-center justify-center rounded-full bg-gold-400 text-ink-900">
+      <Icon name="calendar-days" size={27} />
+    </span>
+    <p class="eyebrow mt-5 text-gold-300">Plan de visita recibido</p>
+    <h2 class="display mt-4 text-[2rem] text-cream-50 sm:text-[2.5rem]">
+      ¡Nos encanta que vengas!
+    </h2>
+    <p class="mt-4 max-w-xl text-[1.02rem] leading-relaxed text-cream-100/80">
+      Gracias, <span class="font-semibold text-cream-50" data-success-name>amigo</span>.
+      Recibimos tu plan de visita<span data-success-date-wrap> para el
+      <strong class="font-semibold text-cream-50" data-success-date></strong></span>.
+    </p>
+    <ul class="mt-6 space-y-3 text-[0.95rem] leading-relaxed text-cream-100/85">
+      <li class="flex items-start gap-3">
+        <Icon name="check" size={18} class="mt-0.5 shrink-0 text-gold-300" />
+        Te escribiremos para confirmar tu visita y compartirte las indicaciones.
+      </li>
+      <li class="flex items-start gap-3">
+        <Icon name="check" size={18} class="mt-0.5 shrink-0 text-gold-300" />
+        Si pediste que te esperemos o vienes con niños, lo tendremos presente.
+      </li>
+      <li class="flex items-start gap-3">
+        <Icon name="check" size={18} class="mt-0.5 shrink-0 text-gold-300" />
+        Ven como estás: no necesitas llevar nada especial.
+      </li>
+    </ul>
+    <p data-demo-note hidden class="mt-5 rounded-xl border border-gold-300/25 bg-gold-300/10 px-4 py-3 text-sm text-gold-200">
+      Modo demostración local: este plan no se envió a Netlify ni se almacenó en ningún servidor.
+    </p>
+    <button type="button" data-form-reset class="btn btn-light btn-sm mt-7">
+      Planificar otra visita
+    </button>
+  </div>
+</div>

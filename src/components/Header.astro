@@ -1,0 +1,164 @@
+---
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import { site } from '../data/site';
+
+const path = Astro.url.pathname;
+const isActive = (href: string): boolean =>
+  href === '/' ? path === '/' : path === href || path.startsWith(`${href}/`);
+---
+
+<div class="relative z-40 bg-denim-950 text-cream-100">
+  <div
+    class="shell flex h-9 items-center justify-between gap-4 text-[0.7rem] font-medium tracking-[0.06em]"
+  >
+    <p class="flex min-w-0 items-center gap-2">
+      <Icon name="sun" size={14} class="shrink-0 text-gold-300" />
+      <span class="truncate sm:hidden">Sábados · 9:00 y 10:30</span>
+      <span class="hidden truncate sm:inline">{site.announcement}</span>
+    </p>
+    <p
+      class="flex shrink-0 items-center gap-1.5 text-cream-100/80 uppercase"
+    >
+      <Icon name="map-pin" size={13} class="text-gold-300" />
+      <span class="sm:hidden">El Dorado</span>
+      <span class="hidden sm:inline">El Dorado · Quito</span>
+    </p>
+  </div>
+</div>
+
+<header
+  class="sticky top-0 z-50 border-b border-ink-900/8 bg-cream-50/92 backdrop-blur-md supports-[backdrop-filter]:bg-cream-50/85"
+>
+  <div class="shell flex h-[4.75rem] items-center justify-between gap-4">
+    <a href="/" class="flex shrink-0 items-center gap-3 rounded-lg">
+      <Logo class="h-10 w-auto sm:h-11" />
+      <span class="hidden h-9 w-px bg-denim-800/20 sm:block" aria-hidden="true"
+      ></span>
+      <span class="hidden sm:block">
+        <span
+          class="block font-display text-[1.15rem] leading-none font-medium tracking-[-0.02em] text-denim-900"
+          >El Dorado</span
+        >
+        <span
+          class="mt-1 block text-[0.6rem] leading-none font-semibold tracking-[0.2em] text-ink-600 uppercase"
+          >Quito · Ecuador</span
+        >
+      </span>
+      <span class="sr-only">Ir al inicio</span>
+    </a>
+
+    <nav aria-label="Navegación principal" class="hidden lg:block">
+      <ul class="flex items-center gap-8">
+        {
+          site.nav.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                aria-current={isActive(item.href) ? 'page' : undefined}
+                class:list={[
+                  'relative rounded-sm py-2 text-[0.94rem] font-medium transition-colors hover:text-denim-800',
+                  isActive(item.href)
+                    ? 'text-denim-900 after:absolute after:-bottom-0.5 after:left-0 after:h-[2px] after:w-full after:rounded-full after:bg-gold-500'
+                    : 'text-ink-600'
+                ]}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2.5">
+      <a
+        href="/visitanos#planifica"
+        class="btn btn-gold btn-sm hidden md:inline-flex"
+      >
+        <span class="hidden xl:inline">Planifica tu visita</span>
+        <span class="xl:hidden">Visítanos</span>
+        <Icon name="arrow-right" size={16} class="icon-arrow" />
+      </a>
+
+      <button
+        type="button"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-denim-800/20 text-denim-900 transition hover:bg-denim-50 lg:hidden"
+        data-menu-toggle
+        aria-expanded="false"
+        aria-controls="menu-movil"
+        aria-label="Abrir menú"
+      >
+        <span data-menu-icon-open><Icon name="menu" size={22} /></span>
+        <span data-menu-icon-close class="hidden"
+          ><Icon name="x" size={22} /></span
+        >
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="menu-movil"
+    data-mobile-menu
+    hidden
+    class="absolute inset-x-0 top-full max-h-[calc(100dvh-4.75rem)] overflow-y-auto border-t border-ink-900/8 bg-cream-50 shadow-[0_30px_60px_-25px_rgb(14_28_43/0.45)] lg:hidden"
+  >
+    <div class="shell py-6">
+      <p class="eyebrow text-gold-700">Explora</p>
+      <nav aria-label="Navegación móvil" class="mt-4">
+        <ul class="divide-y divide-ink-900/8 border-y border-ink-900/8">
+          {
+            site.nav.map((item, index) => (
+              <li>
+                <a
+                  href={item.href}
+                  aria-current={isActive(item.href) ? 'page' : undefined}
+                  data-menu-link
+                  class="group flex items-center justify-between py-4 font-display text-[1.7rem] leading-none font-medium tracking-[-0.025em] text-denim-900 transition-colors hover:text-denim-600"
+                >
+                  <span>
+                    <span class="mr-4 font-sans text-xs font-semibold tracking-[0.16em] text-gold-700">
+                      0{index + 1}
+                    </span>
+                    {item.label}
+                  </span>
+                  <Icon
+                    name="arrow-up-right"
+                    size={20}
+                    class="text-ink-400 transition group-hover:text-denim-700"
+                  />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      <div class="mt-6 grid gap-3 sm:grid-cols-2">
+        <a
+          href="/visitanos#planifica"
+          class="btn btn-primary w-full"
+          data-menu-link
+        >
+          Planifica tu visita
+          <Icon name="calendar-days" size={18} />
+        </a>
+        <a href="/donar#compromiso" class="btn btn-outline w-full" data-menu-link>
+          Quiero donar
+          <Icon name="heart" size={18} />
+        </a>
+      </div>
+
+      <p class="mt-6 flex items-center gap-2 text-sm text-ink-600">
+        <Icon name="map-pin" size={16} class="text-gold-700" />
+        {site.location.sector} · {site.location.city}
+      </p>
+    </div>
+  </div>
+</header>
+
+<script>
+  import { initNav } from '../scripts/nav';
+
+  initNav();
+</script>

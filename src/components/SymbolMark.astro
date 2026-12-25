@@ -1,0 +1,30 @@
+---
+interface Props {
+  variant?: 'denim' | 'white';
+  class?: string;
+  alt?: string;
+  loading?: 'eager' | 'lazy';
+}
+
+const {
+  variant = 'denim',
+  class: className = '',
+  alt = '',
+  loading = 'eager'
+} = Astro.props;
+
+const src =
+  variant === 'white'
+    ? '/brand/adventist-symbol--white.svg'
+    : '/brand/adventist-symbol--denim.svg';
+---
+
+<img
+  src={src}
+  alt={alt}
+  width="210"
+  height="210"
+  class={className}
+  loading={loading}
+  decoding="async"
+/>

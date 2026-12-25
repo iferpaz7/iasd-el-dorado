@@ -1,0 +1,23 @@
+# dependencias y build
+node_modules/
+dist/
+.astro/
+.netlify/
+
+# pruebas y sistema
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# entorno
+.env
+.env.*
+!.env.example
+
+# editores y sistema operativo
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
