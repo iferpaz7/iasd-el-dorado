@@ -256,6 +256,13 @@
     @apply inline-flex items-center gap-1.5 rounded-sm font-semibold text-denim-700 underline decoration-gold-400 decoration-2 underline-offset-[6px] transition-colors hover:text-denim-900 hover:decoration-denim-600;
   }
 
+  /* Área táctil mínima de 44 px en pantallas táctiles (sin alterar escritorio). */
+  @media (pointer: coarse) {
+    .link-arrow {
+      min-height: 2.75rem;
+    }
+  }
+
   .link-arrow svg {
     transition: transform 0.3s var(--ease-soft);
   }

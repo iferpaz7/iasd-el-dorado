@@ -118,15 +118,20 @@ const needs = [
           Fecha que te gustaría venir
           <span class="ml-1 text-xs font-normal text-ink-500">(opcional)</span>
         </label>
-        <input
+        <select
           id={p('fecha')}
           name="fecha_preferida"
-          type="date"
-          class="field-input"
+          class="field-select"
           data-field
           data-validate="fecha"
-          aria-describedby={`${p('fecha')}-error`}
-        />
+          data-visit-dates
+          aria-describedby={`${p('fecha')}-hint ${p('fecha')}-error`}
+        >
+          <option value="">Aún no lo sé</option>
+        </select>
+        <p id={`${p('fecha')}-hint`} class="mt-1.5 text-xs text-ink-600">
+          Te mostramos los próximos sábados. ¿Otro día? Cuéntanoslo abajo.
+        </p>
         <p id={`${p('fecha')}-error`} class="field-error" data-error-for={p('fecha')} hidden></p>
       </div>
 
@@ -208,7 +213,7 @@ const needs = [
             type="checkbox"
             value="Sí, autorizo el tratamiento de mis datos para coordinar mi visita."
             required
-            class="mt-0.5 h-5 w-5 shrink-0 rounded border-ink-300 accent-denim-600"
+            class="mt-0.5 h-6 w-6 shrink-0 rounded border-ink-300 accent-denim-600"
             data-field
             data-validate="consent"
             aria-describedby={`${p('consentimiento')}-error`}
@@ -216,7 +221,7 @@ const needs = [
           <label for={p('consentimiento')} class="text-sm leading-relaxed text-ink-700">
             Autorizo a IASD El Dorado a usar mis datos para coordinar mi visita,
             conforme a la
-            <a href="/privacidad" class="font-medium text-denim-700 underline decoration-gold-400 decoration-2 underline-offset-2 hover:text-denim-900">política de privacidad</a>.
+            {" "}<a href="/privacidad" class="font-medium text-denim-700 underline decoration-gold-400 decoration-2 underline-offset-2 hover:text-denim-900">política de privacidad</a>.
             <span class="text-clay-600" aria-hidden="true">*</span>
           </label>
         </div>

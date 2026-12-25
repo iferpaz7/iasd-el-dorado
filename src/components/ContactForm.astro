@@ -163,7 +163,7 @@ const fieldId = (name: string): string => `${idPrefix}-${name}`;
             type="checkbox"
             value="Sí, autorizo el tratamiento de mis datos para recibir respuesta."
             required
-            class="mt-0.5 h-5 w-5 shrink-0 rounded border-ink-300 accent-denim-600"
+            class="mt-0.5 h-6 w-6 shrink-0 rounded border-ink-300 accent-denim-600"
             data-field
             data-validate="consent"
             aria-describedby={`${fieldId('consentimiento')}-error`}
@@ -171,7 +171,7 @@ const fieldId = (name: string): string => `${idPrefix}-${name}`;
           <label for={fieldId('consentimiento')} class="text-sm leading-relaxed text-ink-700">
             Autorizo a IASD El Dorado a usar mis datos para responder a esta
             solicitud, conforme a la
-            <a href="/privacidad" class="font-medium text-denim-700 underline decoration-gold-400 decoration-2 underline-offset-2 hover:text-denim-900">política de privacidad</a>.
+            {" "}<a href="/privacidad" class="font-medium text-denim-700 underline decoration-gold-400 decoration-2 underline-offset-2 hover:text-denim-900">política de privacidad</a>.
             <span class="text-clay-600" aria-hidden="true">*</span>
           </label>
         </div>

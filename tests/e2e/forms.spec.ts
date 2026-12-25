@@ -163,14 +163,23 @@ test.describe('Formulario de contacto', () => {
 });
 
 test.describe('Formulario de plan de visita', () => {
-  test('limita la fecha, valida y confirma la visita', async ({ page }) => {
+  test('ofrece solo sábados próximos, valida y confirma la visita', async ({ page }) => {
     await page.goto('/visitanos#planifica');
     const form = page.locator('form[data-form="plan-visita"]');
-    const fecha = form.locator('input[name="fecha_preferida"]');
+    const fecha = form.locator('select[name="fecha_preferida"]');
     const today = localISODate(0);
-    const future = localISODate(14);
 
-    await expect(fecha).toHaveAttribute('min', today);
+    const values = await fecha
+      .locator('option')
+      .evaluateAll((options) => options.map((o) => (o as HTMLOptionElement).value));
+    expect(values[0]).toBe('');
+    const dates = values.slice(1);
+    expect(dates.length).toBeGreaterThanOrEqual(8);
+    for (const value of dates) {
+      expect(value >= today).toBe(true);
+      expect(new Date(`${value}T12:00:00`).getDay()).toBe(6);
+    }
+    const chosen = dates[1] as string;
 
     await form.locator('button[type="submit"]').click();
     await expect(form.locator('[data-form-alert]')).toBeVisible();
@@ -179,17 +188,8 @@ test.describe('Formulario de plan de visita', () => {
     await form.locator('#visita-nombre').fill('Daniel');
     await form.locator('#visita-email').fill('daniel@correo.com');
     await form.locator('#visita-primera-vez').selectOption('Sí, será mi primera vez');
-    await fecha.fill('2020-01-01');
+    await fecha.selectOption(chosen);
     await form.locator('#visita-consentimiento').check();
-    await form.locator('button[type="submit"]').click();
-
-    await expect(page.locator('#visita-fecha-error')).toContainText(
-      'fecha a partir de hoy'
-    );
-    await expect(form.locator('#visita-fecha')).toBeFocused();
-    await expect(page.locator('#visita-exito')).toBeHidden();
-
-    await fecha.fill(future);
     await form.getByLabel('Asistiré con niños').check();
     await form.locator('button[type="submit"]').click();
 
@@ -198,14 +198,14 @@ test.describe('Formulario de plan de visita', () => {
     await expect(success).toContainText('Daniel');
     await expect(success.locator('[data-success-date]')).not.toBeEmpty();
     await expect(success.locator('[data-success-date]')).toContainText(
-      future.slice(0, 4)
+      chosen.slice(0, 4)
     );
     await expect(success.locator('[data-demo-note]')).toBeVisible();
 
     const stored = await demoSubmissions(page);
     expect(stored[0]?.form).toBe('plan-visita');
     expect(stored[0]?.data.nombre).toBe('Daniel');
-    expect(stored[0]?.data.fecha_preferida).toBe(future);
+    expect(stored[0]?.data.fecha_preferida).toBe(chosen);
     expect(stored[0]?.data.primera_visita).toBe('Sí, será mi primera vez');
     expect(stored[0]?.data.necesidades).toContain('Asistiré con niños');
   });

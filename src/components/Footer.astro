@@ -79,13 +79,13 @@ const schedule = site.services.filter((service) =>
       >
         Explora
       </h2>
-      <ul class="mt-5 space-y-3 text-[0.95rem]">
+      <ul class="mt-4 text-[0.95rem]">
         {
           site.nav.map((item) => (
             <li>
               <a
                 href={item.href}
-                class="text-cream-100/80 transition hover:text-white"
+                class="inline-block py-2 text-cream-100/80 transition hover:text-white"
               >
                 {item.label}
               </a>
@@ -95,7 +95,7 @@ const schedule = site.services.filter((service) =>
         <li>
           <a
             href="/privacidad"
-            class="text-cream-100/80 transition hover:text-white"
+            class="inline-block py-2 text-cream-100/80 transition hover:text-white"
             >Privacidad</a
           >
         </li>
@@ -163,7 +163,7 @@ const schedule = site.services.filter((service) =>
               <li>
                 <a
                   href={channel.href}
-                  class="text-cream-100/80 underline decoration-gold-400/60 underline-offset-4 transition hover:text-white"
+                  class="inline-block py-2 text-cream-100/80 underline decoration-gold-400/60 underline-offset-4 transition hover:text-white"
                 >
                   {channel.label}: {channel.value}
                 </a>
@@ -212,14 +212,14 @@ const schedule = site.services.filter((service) =>
         © {year} {site.name}. Parte de la Iglesia Adventista del Séptimo Día.
       </p>
       <p class="max-w-2xl lg:text-right">
-        Fotografía de Quito:
+        Fotografía de Quito:{" "}
         <a
           href={site.photoCredits.sourceUrl}
           target="_blank"
           rel="noopener noreferrer"
           class="text-cream-100/85 underline decoration-gold-400/60 underline-offset-2 hover:text-white"
           >{site.photoCredits.author}</a
-        >,
+        >,{" "}
         <a
           href={site.photoCredits.licenseUrl}
           target="_blank"

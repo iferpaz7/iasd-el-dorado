@@ -53,6 +53,37 @@ function formatVisitDate(value: string): string {
   return formatted.charAt(0).toUpperCase() + formatted.slice(1);
 }
 
+/** Llena el selector de fecha con los próximos sábados (día de culto). */
+function populateVisitDates(root: ParentNode): void {
+  root
+    .querySelectorAll<HTMLSelectElement>('select[data-visit-dates]')
+    .forEach((select) => {
+      if (select.dataset.ready) return;
+      select.dataset.ready = 'true';
+      const formatter = new Intl.DateTimeFormat('es-EC', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long'
+      });
+      const date = new Date();
+      date.setHours(12, 0, 0, 0);
+      date.setDate(date.getDate() + ((6 - date.getDay() + 7) % 7));
+      for (let i = 0; i < 8; i++) {
+        const iso = new Date(date.getTime() - date.getTimezoneOffset() * 60_000)
+          .toISOString()
+          .slice(0, 10);
+        const text = formatter.format(date);
+        const label = text.charAt(0).toUpperCase() + text.slice(1);
+        const option = document.createElement('option');
+        option.value = iso;
+        option.textContent =
+          i === 0 ? (iso === todayISO() ? `Hoy · ${label}` : `Este ${text}`) : label;
+        select.append(option);
+        date.setDate(date.getDate() + 7);
+      }
+    });
+}
+
 function getFields(form: HTMLFormElement): FieldElement[] {
   return Array.from(form.querySelectorAll<FieldElement>('[data-field]'));
 }
@@ -541,6 +572,7 @@ export function initForms(): void {
     // explícita desde la página); cada formulario se prepara una sola vez.
     if (form.dataset.formReady === 'true') continue;
     form.dataset.formReady = 'true';
+    populateVisitDates(form);
     setupForm(form, params);
   }
 }

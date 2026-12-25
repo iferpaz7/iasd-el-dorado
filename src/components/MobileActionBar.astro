@@ -1,0 +1,33 @@
+---
+import Icon from './Icon.astro';
+import { site } from '../data/site';
+
+const whatsapp = site.contact.whatsapp
+  ? `https://wa.me/${site.contact.whatsapp.replace(/\D/g, '')}?text=${encodeURIComponent('Hola, quisiera información sobre la IASD El Dorado.')}`
+  : '';
+
+const itemClass =
+  'flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 text-xs font-semibold text-denim-900 transition active:bg-denim-50';
+---
+
+<nav
+  aria-label="Acciones rápidas"
+  class="fixed inset-x-0 bottom-0 z-40 flex border-t border-ink-900/10 bg-cream-50/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-12px_30px_-18px_rgb(14_28_43/0.35)] backdrop-blur lg:hidden"
+>
+  <a href={site.location.mapsUrl} target="_blank" rel="noopener noreferrer" class={itemClass}>
+    <Icon name="map-pin" size={20} />
+    Cómo llegar
+  </a>
+  {
+    whatsapp && (
+      <a href={whatsapp} target="_blank" rel="noopener noreferrer" class={itemClass}>
+        <Icon name="message-circle" size={20} />
+        WhatsApp
+      </a>
+    )
+  }
+  <a href="/visitanos#planifica" class="flex min-h-14 flex-1 flex-col items-center justify-center gap-0.5 bg-gold-400 text-xs font-bold text-denim-950 transition active:bg-gold-500">
+    <Icon name="calendar-days" size={20} />
+    Planifica tu visita
+  </a>
+</nav>

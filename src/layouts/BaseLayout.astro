@@ -2,6 +2,7 @@
 import '../styles/globals.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import MobileActionBar from '../components/MobileActionBar.astro';
 import { site } from '../data/site';
 
 interface Props {
@@ -67,7 +68,7 @@ const jsonLdText = jsonLd
 
     {jsonLdText && <script type="application/ld+json" set:html={jsonLdText} />}
   </head>
-  <body>
+  <body class="pb-16 lg:pb-0">
     <a
       href="#contenido"
       class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-denim-900 focus:px-5 focus:py-3 focus:text-sm focus:font-semibold focus:text-cream-50 focus:shadow-lg"
@@ -78,5 +79,6 @@ const jsonLdText = jsonLd
       <slot />
     </main>
     <Footer />
+    <MobileActionBar />
   </body>
 </html>
